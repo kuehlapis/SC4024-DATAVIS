@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Downloaded datasets (re-create with data/fetch_*.py)
+data/raw/
+data/*.csv
