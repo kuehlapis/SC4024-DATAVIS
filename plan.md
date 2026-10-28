@@ -64,9 +64,9 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 | 1 | **Proportional circle map of cities** on the globe: circle area = number of listings, colour = regulation group (from chart 2's k-means); circles nudged apart where they overlap (Europe) | How big is each city's market, and what rules does it live under? ✅ London 92k and Paris 77k down to Singapore 3k; colours preview the 3 groups | Ch 11 symbol map / Dorling cartogram · Ch 8.1 Tufte (no 3D for values) |
 | 2 | **Bubble scatter with data-found clusters**: licence % vs 30+ nights %, coloured by k-means group | Does the data itself sort cities by their laws? ✅ k-means finds 3 groups: **open** (London, Rio, Cape Town, Mexico City, Bangkok), **minimum-stay** (NYC, Singapore, Hong Kong, Istanbul), **licence** (Amsterdam, Paris, Lisbon, Rome, Sydney, Tokyo, Barcelona). Loose (silhouette 0.32) | Ch 5-3 bubble plot (size by area) · Gestalt proximity |
 | 3 | **Lorenz curves**: NYC, animated across the 4 snapshots | Did the law bring back ordinary hosts? ✅ **No**: Gini 0.22 → 0.43; top 1% of hosts went from 10% → 24% of listings; single-listing hosts 66% → 43% | Distribution, beyond the slides · Kosslyn information changes |
-| 4 | **Density map** of NYC (hexagon columns) | Where do NYC's Airbnbs cluster? ⏳ | Ch 5-3 binning · Ch 6-2 figure-ground |
+| 4 | **Density map** of NYC (hexagon columns) | Where do NYC's Airbnbs cluster? ✅ Manhattan 46% and Brooklyn 34% of 2026 listings; top areas Bedford-Stuyvesant, Midtown, Williamsburg, Hell's Kitchen | Ch 5-3 binning · Ch 6-2 figure-ground |
 | 5 | **Time-slider dot map**, NYC 2019 → 2026 | Did the law change the market? ✅ listings vanish; the rest switch to 30+ nights | Ch 2 spatial/temporal · Ch 11 point distribution map |
-| 6 | **Morphing histogram**: minimum nights, with a faint ghost of the previous snapshot | ✅ 9% → 47% → 85% need 30+ nights: the "30-night wall" | Ch 5-4 histogram (1-night bins) · Ch 8.2 animation is weak for comparison, so keep the old state visible |
+| 6 | **Morphing histogram**: minimum nights, with a faint ghost of the previous snapshot | ✅ 9% (2019) → 47% (Mar 2023) → 81% (Sept 2026) need 30+ nights: the "30-night wall". (The 85% sometimes quoted is the incomplete Jan 2024 file) | Ch 5-4 histogram (1-night bins) · Ch 8.2 animation is weak for comparison, so keep the old state visible |
 | 7 | **Borough timeline** (line chart) | Did hosts move before enforcement? ✅ yes, ~half by Mar 2023; Manhattan first | Ch 5-1 line chart · Playfair (Ch 3) · Ch 9 linear time |
 | 8 | **Survival map**: 85% fade, 15% glow | What happened to 2019 listings? ✅ only 15% survive | Ch 6-1 pre-attentive pop-out · Kosslyn salience |
 | 9 | **Survival curve** (step line) of the 2019 cohort | How fast did 2019 listings disappear? ✅ 100% → 32% (2023) → 15% (2026); survivors went 12.7% → 92% at 30+ nights | Ch 5-1 line chart for time |
@@ -165,7 +165,7 @@ Inside Airbnb has published its own analysis of NYC's law, so we claim novelty f
 | 8 | "Can you trust the stars?" | 15 | 0:30 |
 | 9 | Summary dashboard: 3 takeaways + credits | 20 | 0:15 |
 
-**Total:** 5:45. **Split:** Student A = scenes 0–4, Student B = scenes 5–9.
+**Total:** 5:45. **Split:** Yao Sheng = charts 1–10 (~3:00), Shania = charts 11–20 (~3:00). Script: `script.md`.
 **Takeaways:** (1) laws leave visible fingerprints: hosts comply at exactly the legal minimum; (2) strict rules shrink markets but leave ghost listings; (3) strict rules didn't bring back ordinary hosts: in NYC, operators took over.
 
 **Cause vs pattern:** cross-city findings are worded as "cities with X rules show Y"; only NYC and Singapore (before/after) support "the law changed Y".
@@ -183,7 +183,7 @@ These shape *how* the charts are presented; the charts above work without them.
 ---
 
 ## 8. Next steps
-1. `prep/clean.py`: combine the data, run the §4b methods (pandas + scikit-learn), re-check every ✅ number.
+1. `prep/clean.py`: combine the data, run the §4b methods (pandas + scikit-learn), re-check every ✅ number. ✅ Done for charts 1–10 (writes `app/data/`); app in `app/` (D3, no build step).
 2. Build the charts in story order; add techniques per §4.
 3. Timed script (2–3 sentences per scene) + one rehearsal.
 4. Record (own voices), edit with music, dry run ≤ 6:00.
