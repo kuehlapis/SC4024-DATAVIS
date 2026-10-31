@@ -1,7 +1,7 @@
 # House Rules: video script
 Group 56 · Yao Sheng: charts 1–10 (about 3:00) · Shania: charts 11–20 (about 3:00)
 
-**Before recording:** open http://localhost:8765 at 1280×720, press F11 for full screen, and scroll through once so every chart has loaded. Move between scenes with the ↓ key. Let each animation start before you talk over it.
+**Before recording:** open http://localhost:8765 at 1280×720, press F11 for full screen, and scroll through once so every chart has loaded. Move between scenes with ↓ / ↑, jump to an act with 1–3, and press **Space** for a scene's main action (switch the globe's colour, Play the slider, replay the survival map, switch Singapore's year). Let each animation start before you talk over it. Refreshing keeps you on the same scene, which helps with retakes.
 
 ---
 

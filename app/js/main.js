@@ -8,12 +8,35 @@ import { histogram } from "./histogram.js";
 import { boroughs } from "./boroughs.js";
 import { survival } from "./survival.js";
 
+document.documentElement.classList.add("js");
+const $ = id => document.getElementById(id);
+
+// Presenter bar: highlight the act, count scenes, fill the progress line, keep the URL on the current scene
+// (so a refresh during recording reopens the same scene). Set up before data loads so text never stays hidden.
+const scenes = [...document.querySelectorAll("section")];
+let current = 0;
+scenes.forEach((s, i) => onEnter(s, () => {
+  current = i;
+  s.classList.add("in-view");
+  d3.selectAll(".acts a").attr("aria-current", function () { return this.dataset.act === s.dataset.act ? "step" : null; });
+  $("scene-count").textContent = `${i + 1} / ${scenes.length}`;
+  $("progress").style.width = `${(i / (scenes.length - 1)) * 100}%`;
+  history.replaceState(null, "", `#${s.id}`);
+}));
+
+// theme: canvases read colours when drawn, so switching reloads the page in the new theme
+const dark = getComputedStyle(document.documentElement).colorScheme === "dark";
+$("theme").textContent = dark ? "Light" : "Dark";
+$("theme").addEventListener("click", () => {
+  try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch {}
+  location.reload();
+});
+
 const load = name => d3.json(`data/${name}`);
 const [cities, lorenzData, points, snaps, survivalData, sg, geo] = await Promise.all([
   load("cities.json"), load("nyc_lorenz.json"), load("nyc_points.json"), load("nyc_snapshots.json"),
   load("nyc_survival.json"), load("sg_snapshots.json"), load("nyc_neighbourhoods.geojson").then(rewind),
 ]);
-const $ = id => document.getElementById(id);
 const scrollTo = id => () => $(id).scrollIntoView({ behavior: "smooth" });
 
 // Chart 1 (click New York / Singapore to jump to their scenes)
@@ -29,7 +52,7 @@ density($("c4"), geo, points["2026-09"]);
 
 // Charts 5-7: one slider drives the map, the histogram and the borough lines (linked views)
 const map = dotMap($("c5"), geo, points);
-const nycHist = histogram($("c6"), { w: 620, h: 280, top: 45, legal: 30, ticks: [1, 7, 14, 30, 45], yMax: d3.max(snaps, d => d3.max(d.hist)) * 1.15 });
+const nycHist = histogram($("c6"), { w: 960, h: 170, top: 45, legal: 30, ticks: [1, 7, 14, 30, 45], yMax: d3.max(snaps, d => d3.max(d.hist)) * 1.15 });
 const lines = boroughs($("c7"), snaps);
 const slider = $("slider");
 d3.select("#slider-labels").selectAll("span").data(snaps).join("span")
@@ -53,7 +76,7 @@ $("play").addEventListener("click", () => {
 });
 setSnapshot(0);
 
-survivalMap($("c8"), geo, points["2019-07"], survivalData);
+const fade = survivalMap($("c8"), geo, points["2019-07"], survivalData);
 survival($("c9"), survivalData);
 lorenz($("c3"), lorenzData);
 
@@ -71,12 +94,25 @@ d3.selectAll("#sg-toggle button").on("click", (e) => setSg(+e.currentTarget.data
 let sgTimer = null;
 onEnter($("c10"), () => { clearTimeout(sgTimer); setSg(0); sgTimer = setTimeout(() => setSg(1), 2200); });
 
-// keyboard stepping between scenes (for recording)
-const scenes = [...document.querySelectorAll("section")];
+// Keyboard for recording: ↑/↓ step scenes, 1–3 jump to an act, Space runs the current scene's main action
+const pressOther = sel => document.querySelector(`${sel} button[aria-pressed="false"]`).click();
+const actions = {
+  "s-world": () => pressOther("#encode"),
+  "s-law": () => $("play").click(),
+  "s-survival-map": () => fade.play(),
+  "s-sg": () => pressOther("#sg-toggle"),
+};
 addEventListener("keydown", e => {
-  if (!["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(e.key) || e.target === slider) return;
-  e.preventDefault();
-  const now = scenes.findIndex(s => s.getBoundingClientRect().top > -innerHeight / 2);
-  const next = Math.max(0, Math.min(scenes.length - 1, now + (e.key.endsWith("Down") ? 1 : -1)));
-  scenes[next].scrollIntoView({ behavior: "smooth" });
+  if (e.target === slider || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === " ") {
+    if (e.target.closest?.("button, a") && scenes[current].contains(e.target)) return; // let the focused control act
+    e.preventDefault();
+    actions[scenes[current].id]?.();
+  } else if (["1", "2", "3"].includes(e.key)) {
+    document.querySelector(`.acts a[data-act="${e.key}"]`).click();
+  } else if (["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(e.key)) {
+    e.preventDefault();
+    const next = Math.max(0, Math.min(scenes.length - 1, current + (e.key.endsWith("Down") ? 1 : -1)));
+    scenes[next].scrollIntoView({ behavior: "smooth" });
+  }
 });

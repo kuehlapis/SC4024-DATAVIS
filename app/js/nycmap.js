@@ -118,10 +118,10 @@ export function survivalMap(el, geo, pts2019, summary) {
       drawDots(ctx, xy, flags, [[1, d3.interpolateRgb(blue, orange)(k)]], 0.5 + 0.5 * k, 1.8);
       ctx.globalAlpha = k;
       ctx.fillStyle = token("--text-primary");
-      ctx.font = "600 72px system-ui, sans-serif";
+      ctx.font = "600 72px Inter, system-ui, sans-serif";
       ctx.fillText(`${Math.round(last.alive)}%`, 820, 260);
       ctx.fillStyle = token("--text-secondary");
-      ctx.font = "22px system-ui, sans-serif";
+      ctx.font = "22px Inter, system-ui, sans-serif";
       [`${fmtInt(summary.survivors)} of ${fmtInt(summary.cohort)} listings`, `from July 2019 are still listed`, `in ${fmtMonth(parseMonth(last.date))}`]
         .forEach((line, i) => ctx.fillText(line, 820, 304 + i * 32));
       ctx.globalAlpha = 1;

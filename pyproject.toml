@@ -1,7 +1,7 @@
 [project]
 name = "sc4024-datavis"
 version = "0.1.0"
-description = "Add your description here"
+description = "House Rules: how cities shape Airbnb (SC4024 data visualisation project)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
