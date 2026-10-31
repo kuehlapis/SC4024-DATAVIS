@@ -33,7 +33,8 @@ export function axes(g, x, y, { xTicks, yTicks, xFormat, yFormat = d => `${d}%`,
   g.append("g").attr("class", "axis y").attr("transform", `translate(${x0},0)`)
     .call(d3.axisLeft(y).ticks(yTicks).tickFormat(yFormat).tickSize(0).tickPadding(10));
   if (xLabel) g.append("text").attr("class", "axis-title").attr("x", (x0 + x1) / 2).attr("y", y0 + 52).attr("text-anchor", "middle").text(xLabel);
-  if (yLabel) g.append("text").attr("class", "axis-title").attr("transform", `translate(${x0 - 62},${(y0 + y1) / 2}) rotate(-90)`).attr("text-anchor", "middle").text(yLabel);
+  // horizontal, above the axis, so it reads without tilting your head (Ch 8.1)
+  if (yLabel) g.append("text").attr("class", "axis-title").attr("x", x0 - 50).attr("y", y1 - 34).text(yLabel);
 }
 
 export function lawMarkers(g, x, y) {
@@ -76,7 +77,7 @@ export function rewind(geo) {
 
 // Greedy label placement, highest priority first: try right, left, below, above; null if every spot collides.
 // Circles count as obstacles so labels never sit on another mark.
-export function placeLabels(items, { charW = 10, h = 20, pad = 5, obstacles = [] } = {}) {
+export function placeLabels(items, { charW = 10.5, h = 21, pad = 5, obstacles = [] } = {}) {
   const boxes = [...obstacles, ...items.map(d => ({ x0: d.x - d.r, x1: d.x + d.r, y0: d.y - d.r, y1: d.y + d.r }))];
   const free = b => !boxes.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
   for (const d of items) {

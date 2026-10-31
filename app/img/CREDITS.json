@@ -1,0 +1,26 @@
+[
+  {
+    "file": "app/img/home.jpg",
+    "title": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.jpg",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg"
+  },
+  {
+    "file": "app/img/nyc.jpg",
+    "title": "Manhattan skyline from Upper New York Bay, 20231001 1040 0878.jpg",
+    "artist": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1040_0878.jpg"
+  },
+  {
+    "file": "app/img/sg.jpg",
+    "title": "Singapore (SG), Marina Bay -- 2019 -- 4439-48.jpg",
+    "artist": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_--_2019_--_4439-48.jpg"
+  }
+]

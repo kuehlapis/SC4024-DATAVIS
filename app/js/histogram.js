@@ -5,13 +5,13 @@ import { svg, bar, showTip, hideTip } from "./common.js";
 export function histogram(el, { w = 1200, h = 360, top, legal, ticks, yMax, band }) {
   const s = svg(el, h, w);
   const x = d3.scaleBand(d3.range(1, top + 1), [70, w - 20]).paddingInner(0);
-  const y = d3.scaleLinear([0, yMax], [h - 50, 20]).nice();
+  const y = d3.scaleLinear([0, yMax], [h - 56, 20]).nice();
   const bw = Math.min(24, x.bandwidth() - 2);
   const off = (x.bandwidth() - bw) / 2;
   const name = d => (d === top ? `${top}+ nights` : `${d} night${d > 1 ? "s" : ""}`);
 
   s.append("g").attr("class", "grid").attr("transform", "translate(70,0)")
-    .call(d3.axisLeft(y).ticks(4).tickSize(-(w - 90)).tickFormat(""));
+    .call(d3.axisLeft(y).ticks(3).tickSize(-(w - 90)).tickFormat(""));
   if (band) {
     const [a, b, text] = band;
     s.append("rect").attr("class", "band").attr("x", x(a)).attr("width", x(b) + x.bandwidth() - x(a)).attr("y", y.range()[1]).attr("height", y(0) - y.range()[1]);
@@ -20,8 +20,8 @@ export function histogram(el, { w = 1200, h = 360, top, legal, ticks, yMax, band
   s.append("g").attr("class", "axis").attr("transform", `translate(0,${y(0)})`)
     .call(d3.axisBottom(x).tickValues(ticks).tickFormat(d => (d === top ? `${top}+` : d)).tickSizeOuter(0));
   s.append("g").attr("class", "axis y").attr("transform", "translate(70,0)")
-    .call(d3.axisLeft(y).ticks(4).tickFormat(d => `${d}%`).tickSize(0).tickPadding(8));
-  s.append("text").attr("class", "axis-title").attr("x", w - 20).attr("y", h - 8).attr("text-anchor", "end").text("Minimum nights");
+    .call(d3.axisLeft(y).ticks(3).tickFormat(d => `${d}%`).tickSize(0).tickPadding(8));
+  s.append("text").attr("class", "axis-title").attr("x", w - 20).attr("y", h - 4).attr("text-anchor", "end").text("Minimum nights");
 
   const bins = d3.range(1, top + 1);
   const bars = s.append("g").selectAll("path").data(bins).join("path").attr("class", "bar")

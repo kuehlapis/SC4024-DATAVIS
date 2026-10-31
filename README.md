@@ -39,6 +39,8 @@ Raw data is not committed (`data/raw/` is gitignored).
   | `nyc_2024-01.csv` | `vrindakallu/new-york-dataset` (incomplete, flagged in the app) |
   | `singapore_2019-08.csv` | `jojoker/singapore-airbnb` |
 
+**Background photos** (`app/img/`, CC BY-SA 4.0, Wikimedia Commons; details in `app/img/CREDITS.json`): Amsterdam canal houses by Basile Morin, Manhattan skyline by Jakub Hałun, Marina Bay by Dietmar Rabich.
+
 ## Project layout
 ```
 app/          the interactive story (HTML + D3, no build step)

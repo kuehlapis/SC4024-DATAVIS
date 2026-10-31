@@ -14,7 +14,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 | Rubric asks | How we meet it | Evidence |
 |---|---|---|
 | **Variety** of chart types covered in the course | 15 chart types across all 4 course families, including every core type in Ch 5 (line, bar, stacked bar, scatter/bubble, heatmap, histogram, violin) and types from Ch 9–15 (horizon graph, parallel coordinates, hierarchical treemap, proportional symbol map, text visualisation, dashboard) | §3 coverage line |
-| **Appropriate** for the data | Each chart type matches its data: lines for time (7, 9), horizon graph for many time series (13), bars for categories (12), histograms for distributions (6, 10, 17), Lorenz curve for inequality (3), scatter for relationships (2), parallel coordinates for many variables (18), heatmap for two categorical axes (16), treemap for hierarchy (11), diverging bars for word comparison (19) | §3 table |
+| **Appropriate** for the data | Each chart type matches its data: lines for time (7, 9), horizon graph for many time series (13), bars for categories (12), histograms for distributions (6, 17), arrow chart for before→after shares (10), Lorenz curve for inequality (3), scatter for relationships (2), parallel coordinates for many variables (18), heatmap for two categorical axes (16), treemap for hierarchy (11), diverging bars for word comparison (19) | §3 table |
 | **Correct** | Every ✅ number is verified on the real data; limits are stated (clusters are loose: silhouette 0.32; Jan 2024 file is incomplete and excluded from survival; COVID uses reviews of listings still live) | §3 answers · §2 · §4b |
 | Visuals **convey the intended message** | Each chart answers one stated question, and each scene carries one message in the "House Rules" story | §3 questions · §6 |
 | Considers **human visual perception** | Mackinlay ranking (position/length for numbers), Tufte's lie factor = 1 and high data-ink, no 3D for values (1), pre-attentive highlight (8), Gestalt proximity (2) and figure-ground (4), ColorBrewer colour-blind-safe palettes (3–9 steps), symbols sized by area, bars from zero, ≥ 24px text at 720p | §3 perception rules |
@@ -23,7 +23,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 ### Techniques (30%)
 | Rubric asks | How we meet it | Evidence |
 |---|---|---|
-| Effective **animation** | Morphing histograms with a "ghost" of the previous state (6, 10), staged reveals (1, 2), fade-out of vanished listings (8) | §4 |
+| Effective **animation** | Morphing histograms with a "ghost" of the previous state (6), arrows growing from 2019 to 2026 values (10), staged reveals (1, 2), fade-out of vanished listings (8) | §4 |
 | Effective **sequencing** | Fixed story order following Shneiderman's mantra: overview (globe) → zoom and filter (city, slider) → details on demand (tooltips) | §6 · §4 |
 | Effective **interactivity** | All 7 of Yi et al.'s interaction types (§4a), including brushing and linking (2 ↔ 18), time slider (5), drill-down treemap (11), tooltips | §4a |
 | **Technical sophistication** | Five analysis methods: k-means clustering, bunching analysis, Gini/Lorenz concentration, cohort survival via record linkage, text comparison of listing descriptions (§4b); four datasets stitched into one timeline; animated linked views (plus 3D map design, §7) | §4 · §4b |
@@ -70,7 +70,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 | 7 | **Borough timeline** (line chart) | Did hosts move before enforcement? ✅ yes, ~half by Mar 2023; Manhattan first | Ch 5-1 line chart · Playfair (Ch 3) · Ch 9 linear time |
 | 8 | **Survival map**: 85% fade, 15% glow | What happened to 2019 listings? ✅ only 15% survive | Ch 6-1 pre-attentive pop-out · Kosslyn salience |
 | 9 | **Survival curve** (step line) of the 2019 cohort | How fast did 2019 listings disappear? ✅ 100% → 32% (2023) → 15% (2026); survivors went 12.7% → 92% at 30+ nights | Ch 5-1 line chart for time |
-| 10 | **Singapore histogram**, 2019 → 2026 (with ghost, as in 6) | What did the 3-month rule do? ✅ an empty gap at 30–89 nights (0.5%) | Ch 5-4 histogram |
+| 10 | **Singapore arrow chart**: one row per minimum-stay band, arrow from Aug 2019 share to Sept 2026 share; listings tile 7,907 → 3,208 | What did the 3-month rule do? ✅ 3 months + grew 9% → 49%; 1–4 weeks 16% → 2%; 30–89 nights 6.8% → 0.5% | Ch 3 slope chart (Fry) · dumbbell for before/after |
 | 11 | **Hierarchical treemap**: Singapore room type → property type, click to drill down | Who's left? ✅ hotels & serviced apartments | Ch 12 squarified treemap · Wattenberg's Map of the Market (Ch 3) |
 | 12 | **100% stacked bars**: active / dormant / never reviewed | Do strict rules leave dead listings? ✅ Singapore 28% active vs Tokyo 83% | Ch 5-2 stacked bar · ordered colour ramp |
 | 13 | **COVID horizon graph**: one thin row per city, monthly reviews as % of 2019 | Who did COVID hit hardest? ✅ Amsterdam 1% of 2019 vs Singapore 26%. Caption: "reviews of listings still live today" | Ch 9 horizon graph (many series in little height, readable at 720p) |
@@ -90,7 +90,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 - Check the Istanbul, Hong Kong, Barcelona and Sydney laws before narrating.
 - Barcelona (13%) and Singapore (6%) have missing minimum stays, so their percentages exclude those listings.
 
-**Coverage:** all 4 course families: comparison (1, 7, 9, 13, 19), composition (8, 11, 12), relation (2, 4, 5, 16, 18), distribution (3, 6, 10, 15, 17).
+**Coverage:** all 4 course families: comparison (1, 7, 9, 10, 13, 19), composition (8, 11, 12), relation (2, 4, 5, 16, 18), distribution (3, 6, 15, 17).
 **Perception rules (Ch 3, 6, 7, 8.1):** position/length for numbers, hue only for categories, ColorBrewer colour-blind-safe palettes with 3–9 steps, no red for "good" (red can read as luck/prosperity to an Asian audience, so we use it only for loss), lie factor = 1 (symbols scaled by area, bars from zero), high data-ink (no chart junk), one highlight colour per scene, one message per scene, text ≥ 24px at 720p.
 **Not used, on purpose:** neighbourhood choropleth (large areas look more important, Ch 11), word cloud (sizes hard to compare, Ch 15), network graph (repeats the concentration point, Ch 13).
 
@@ -99,8 +99,8 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 ## 4. Techniques (30%)
 | Technique | Where |
 |---|---|
-| **Morphing transitions** (a chart animates between states) | Charts 6 and 10 step through snapshots; Lorenz curve bends (3); histograms slide into alignment (17) |
-| **Ghost of previous state** | Charts 6 and 10 keep a faint outline of the last snapshot, so viewers compare rather than remember |
+| **Morphing transitions** (a chart animates between states) | Chart 6 steps through snapshots; chart 10's arrows grow from 2019 to 2026; Lorenz curve bends (3); histograms slide into alignment (17) |
+| **Ghost of previous state** | Chart 6 keeps a faint outline of the last snapshot, so viewers compare rather than remember |
 | **Staged transitions** (Heer & Robertson) | Every animation changes one thing at a time: move first, then morph, then recolour |
 | **Time slider** | Chart 5 (2019 → 2023 → 2024 → 2026) |
 | **Linked views** (one control updates several charts) | Slider drives charts 5, 6 and 7 together |

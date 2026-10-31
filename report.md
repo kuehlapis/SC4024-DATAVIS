@@ -20,7 +20,7 @@ Cities regulate Airbnb in different ways: licences, minimum stays, registration.
 | 5–7 | Dot map + histogram + borough lines, one slider (Ch 8.2, 9) | Did the law change NYC? 30+ night listings 9% → 47% → 81% |
 | 8–9 | Survival map + step curve (Ch 6-1, 5-1) | What happened to 2019 listings? Only 15% survive; 92% of survivors now need 30+ nights |
 | 3 | Lorenz curves (distribution) | Did ordinary hosts come back? No: Gini 0.22 → 0.43; top 1% of hosts 10% → 24% of listings |
-| 10 | Before/after histogram (Ch 5-4) | What does a 3-month rule do? The 30–89 night band empties (6.8% → 0.5%) |
+| 10 | Arrow (dumbbell) chart of stay bands (Ch 3 slope chart) | What does a 3-month rule do? 3 months + grows 9% → 49%; 30–89 nights 6.8% → 0.5% |
 | 11–20 | *[Shania: one row per chart]* | |
 
 **Perception choices:** area (not radius) for circle size; position on a common scale for every exact value; one colour-blind-checked categorical palette (blue, orange, aqua), validated in light and dark mode; one highlight per scene, with other series in grey; direct labels instead of legends where possible; no 3D for values.
@@ -63,3 +63,4 @@ Cities regulate Airbnb in different ways: licences, minimum stays, registration.
 9. D. Dorling, *Area Cartograms: Their Use and Creation*, 1996.
 10. M. Bostock, V. Ogievetsky and J. Heer, "D3: Data-Driven Documents", *IEEE TVCG*, 2011.
 11. F. Pedregosa et al., "Scikit-learn: Machine Learning in Python", *JMLR*, 2011.
+12. Background photos, Wikimedia Commons (CC BY-SA 4.0): Basile Morin (Amsterdam), Jakub Hałun (Manhattan), Dietmar Rabich (Marina Bay).

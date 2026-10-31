@@ -3,7 +3,7 @@
 import { svg, axes, lawMarkers, showTip, hideTip, parseMonth, fmtMonth } from "./common.js";
 
 export function boroughs(el, snaps) {
-  const W = 960, H = 180;
+  const W = 710, H = 165;
   const s = svg(el, H, W);
   const x = d3.scaleTime([parseMonth("2019-01"), parseMonth("2027-01")], [70, W - 120]);
   const y = d3.scaleLinear([0, 100], [H - 40, 44]);

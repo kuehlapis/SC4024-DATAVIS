@@ -5,6 +5,7 @@ import { clusters } from "./clusters.js";
 import { lorenz } from "./lorenz.js";
 import { density, dotMap, survivalMap } from "./nycmap.js";
 import { histogram } from "./histogram.js";
+import { bands } from "./bands.js";
 import { boroughs } from "./boroughs.js";
 import { survival } from "./survival.js";
 
@@ -18,6 +19,7 @@ let current = 0;
 scenes.forEach((s, i) => onEnter(s, () => {
   current = i;
   s.classList.add("in-view");
+  document.body.dataset.act = s.dataset.act; // swaps the background photo
   d3.selectAll(".acts a").attr("aria-current", function () { return this.dataset.act === s.dataset.act ? "step" : null; });
   $("scene-count").textContent = `${i + 1} / ${scenes.length}`;
   $("progress").style.width = `${(i / (scenes.length - 1)) * 100}%`;
@@ -52,7 +54,7 @@ density($("c4"), geo, points["2026-09"]);
 
 // Charts 5-7: one slider drives the map, the histogram and the borough lines (linked views)
 const map = dotMap($("c5"), geo, points);
-const nycHist = histogram($("c6"), { w: 960, h: 170, top: 45, legal: 30, ticks: [1, 7, 14, 30, 45], yMax: d3.max(snaps, d => d3.max(d.hist)) * 1.15 });
+const nycHist = histogram($("c6"), { w: 710, h: 165, top: 45, legal: 30, ticks: [1, 7, 14, 30, 45], yMax: d3.max(snaps, d => d3.max(d.hist)) * 1.15 });
 const lines = boroughs($("c7"), snaps);
 const slider = $("slider");
 d3.select("#slider-labels").selectAll("span").data(snaps).join("span")
@@ -81,14 +83,10 @@ survival($("c9"), survivalData);
 lorenz($("c3"), lorenzData);
 
 // Chart 10: Singapore before and after, played on entry
-const sgHist = histogram($("c10"), {
-  top: 120, legal: 90, ticks: [1, 7, 14, 30, 60, 90, 120], yMax: d3.max(sg, d => d3.max(d.hist)) * 1.15,
-  band: [30, 89, `30–89 nights: ${sg[0].gap}% → ${sg[1].gap}% of listings`],
-});
+const sgBands = bands($("c10"), sg);
 function setSg(i) {
-  sgHist.update(sg[i].hist, i ? sg[0].hist : null);
+  sgBands.show(i);
   d3.selectAll("#sg-toggle button").attr("aria-pressed", (d, j) => String(j === i));
-  $("sg-count").textContent = `${fmtMonth(parseMonth(sg[i].date))}: ${fmtInt(sg[i].n)} listings`;
 }
 d3.selectAll("#sg-toggle button").on("click", (e) => setSg(+e.currentTarget.dataset.i));
 let sgTimer = null;

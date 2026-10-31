@@ -46,7 +46,7 @@ body {
 }
 strong { color: var(--text-primary); font-weight: 600; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
 
 /* presenter bar: where we are in the story */
 #nav {
@@ -73,9 +73,27 @@ a { color: inherit; }
 #nav .count { font-size: 15px; }
 #nav button { font-size: 14px; padding: 4px 12px; }
 .progress { position: absolute; inset: auto 0 -1px; height: 2px; }
-.progress i { display: block; height: 100%; width: 0; background: var(--series-1); transition: width 500ms var(--ease); }
+.progress i { display: block; height: 100%; width: 0; background: var(--text-primary); transition: width 500ms var(--ease); }
+
+/* background photo per act: decoration, washed out with the page colour and kept behind the opaque chart cards
+   (Ch 8.1: no wallpaper under data) */
+.backdrop {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: center / cover no-repeat; opacity: 0; transition: opacity 900ms var(--ease);
+}
+.backdrop::after { content: ""; position: absolute; inset: 0; background: var(--page); opacity: 0.84; }
+#bg-home { background-image: url(img/home.jpg); }
+#bg-nyc { background-image: url(img/nyc.jpg); background-position: center 70%; }
+#bg-sg { background-image: url(img/sg.jpg); }
+body[data-act="0"] #bg-home, body[data-act="1"] #bg-home, body[data-act="4"] #bg-home,
+body[data-act="2"] #bg-nyc, body[data-act="3"] #bg-sg { opacity: 1; }
+/* title and ending carry no data, so the photo shows through more on the right, away from the text */
+body[data-act="0"] #bg-home::after, body[data-act="4"] #bg-home::after {
+  opacity: 1; background: linear-gradient(90deg, var(--page) 30%, color-mix(in srgb, var(--page) 55%, transparent));
+}
 
 section {
+  position: relative; z-index: 1;
   scroll-snap-align: start;
   height: 100vh;
   box-sizing: border-box;
@@ -90,7 +108,7 @@ header { display: flex; flex-direction: column; gap: 4px; }
 h2 { margin: 0; font: 600 clamp(24px, 2.6vw, 36px)/1.15 var(--serif); letter-spacing: -0.01em; }
 h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; color: var(--text-primary); }
 h3 span { font-weight: 400; color: var(--text-muted); margin-left: 6px; font-size: 15px; }
-.act, .eyebrow { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--series-1); }
+.act, .eyebrow { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .caption { margin: 0; color: var(--text-secondary); font-size: 20px; max-width: 62em; }
 .count { color: var(--text-secondary); font-variant-numeric: tabular-nums; margin: 0; }
 
@@ -98,9 +116,9 @@ h3 span { font-weight: 400; color: var(--text-muted); margin-left: 6px; font-siz
 .next {
   margin-top: auto; align-self: flex-start; max-width: 62em;
   font-size: 20px; font-weight: 600; text-decoration: none;
-  padding-left: 14px; border-left: 3px solid var(--series-1);
+  padding-left: 14px; border-left: 3px solid var(--text-primary);
 }
-.next::after { content: " ↓"; color: var(--series-1); }
+.next::after { content: " ↓"; color: var(--text-muted); }
 .next:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* charts take whatever height the scene's text leaves, so the bridge line stays on screen */
@@ -122,11 +140,13 @@ button:hover { border-color: var(--text-muted); }
 button:active { transform: scale(0.97); }
 button[aria-pressed="true"], button.primary { background: var(--text-primary); color: var(--surface); border-color: var(--text-primary); }
 .slider { display: flex; flex-direction: column; min-width: 340px; }
-.slider input { width: 100%; accent-color: var(--series-1); cursor: pointer; }
+.slider input { width: 100%; accent-color: var(--text-primary); cursor: pointer; }
 #slider-labels { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); }
 .key { margin: 0; color: var(--text-secondary); font-size: 16px; display: flex; align-items: center; gap: 8px; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 10px; }
 .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.neutral { background: var(--text-muted); }
+.sw.hollow { background: none; border: 2px solid var(--text-muted); box-sizing: border-box; }
+.sw.s1 + .sw.s2 { margin-left: 3px; }
 
 /* title and closing scenes */
 .text-scene { justify-content: center; gap: 14px; max-width: 1080px; }
@@ -143,11 +163,12 @@ h1 { margin: 0; font: 600 clamp(56px, 7vw, 88px)/0.95 var(--serif); letter-spaci
 }
 .cards li:has(a) { padding: 0; border: 0; background: none; }
 .cards a { height: 100%; box-sizing: border-box; transition: border-color 200ms, transform 200ms var(--ease); }
-.cards a:hover { border-color: var(--series-1); transform: translateY(-2px); }
+.cards a:hover { border-color: var(--text-primary); transform: translateY(-2px); }
 .cards b { font-size: 20px; color: var(--text-primary); }
-.card-num { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--series-1); }
-.takeaways .big { font: 600 40px/1.1 var(--sans); color: var(--series-1); font-variant-numeric: tabular-nums; }
+.card-num { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.takeaways .big { font: 600 40px/1.1 var(--sans); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .byline { margin: 0; font-size: 16px; color: var(--text-muted); }
+#s-end .byline { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--page) 88%, transparent); color: var(--text-secondary); }
 
 /* text arrives in stages once a scene is on screen (only when JS runs, so nothing stays hidden) */
 .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
@@ -158,19 +179,19 @@ h1 { margin: 0; font: 600 clamp(56px, 7vw, 88px)/0.95 var(--serif); letter-spaci
 .js .in-view .reveal:nth-child(n+5) { transition-delay: 320ms; }
 
 /* SVG */
-.chart text { fill: var(--text-secondary); font-size: 19px; }
+.chart text { fill: var(--text-secondary); font-size: 20px; }
 .axis path, .axis line { stroke: var(--baseline); }
-.axis text { fill: var(--text-muted); font-size: 17px; }
+.axis text { fill: var(--text-muted); font-size: 18px; }
 .y.axis .domain, .grid .domain { display: none; }
 .grid line { stroke: var(--gridline); }
-.chart .axis-title { fill: var(--text-muted); font-size: 17px; }
+.chart .axis-title { fill: var(--text-muted); font-size: 18px; }
 .chart .legend-title { fill: var(--text-primary); font-weight: 600; }
-.chart .note { fill: var(--text-muted); font-size: 17px; }
-.chart .label { fill: var(--text-primary); font-size: 18px; font-weight: 500; }
+.chart .note { fill: var(--text-muted); font-size: 18px; }
+.chart .label { fill: var(--text-primary); font-size: 19px; font-weight: 500; }
 .chart .label.muted { fill: var(--text-muted); }
-.chart .annotation { fill: var(--text-muted); font-size: 16px; }
+.chart .annotation { fill: var(--text-muted); font-size: 17px; }
 .chart .hero { fill: var(--text-primary); font-size: 56px; font-weight: 600; }
-.chart .th { fill: var(--text-muted); font-size: 16px; }
+.chart .th { fill: var(--text-muted); font-size: 17px; }
 .chart .num { fill: var(--text-primary); font-variant-numeric: tabular-nums; }
 .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .hit { fill: transparent; }
@@ -194,16 +215,15 @@ h1 { margin: 0; font: 600 clamp(56px, 7vw, 88px)/0.95 var(--serif); letter-spaci
 .hex { stroke: none; }
 .bar { stroke: none; }
 .band { fill: var(--surface-2); }
-.ghost { fill: none; stroke: var(--text-primary); stroke-width: 1.5px; opacity: 0.6; pointer-events: none; }
-.law { stroke: var(--text-muted); stroke-width: 1px; }
-.now { fill: var(--series-1); opacity: 0.12; }
+.ghost { fill: none; stroke: var(--text-muted); stroke-width: 1.5px; pointer-events: none; }
+.law { stroke: var(--baseline); stroke-width: 1.5px; stroke-dasharray: 5 4; }
+.now { fill: var(--text-muted); opacity: 0.15; }
 .line { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
 .context .line { stroke: var(--neutral); }
 .context .end-dot { fill: var(--neutral); }
 .focus .line, .focus-line { stroke: var(--series-1); }
 .focus .end-dot, .end-dot.focus { fill: var(--series-1); }
 .end-dot.partial { fill: var(--surface) !important; stroke: var(--text-muted); }
-.wash { fill: var(--series-1); fill-opacity: 0.1; }
 
 .tooltip {
   position: fixed; pointer-events: none; opacity: 0; transition: opacity 0.12s;
@@ -215,6 +235,7 @@ h1 { margin: 0; font: 600 clamp(56px, 7vw, 88px)/0.95 var(--serif); letter-spaci
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .backdrop { transition: none; }
   .js .reveal, .progress i, .cards a { transition: none; transform: none; }
 }
 @media (max-width: 900px) {

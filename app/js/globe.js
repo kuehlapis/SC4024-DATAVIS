@@ -2,12 +2,12 @@
 // Chart 1: proportional circles on a rotating globe, nudged apart where they overlap (Dorling-style).
 import { svg, GROUPS, groupColour, placeLabels, showTip, hideTip, onEnter, fmtInt } from "./common.js";
 
-const H = 640;
+const H = 440;
 const LAND = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json";
 
 export async function globe(el, cities, { onPick }) {
   const s = svg(el, H);
-  const projection = d3.geoOrthographic().scale(290).translate([430, H / 2]).clipAngle(90).rotate([-20, -30]);
+  const projection = d3.geoOrthographic().scale(195).translate([430, H / 2]).clipAngle(90).rotate([-20, -30]);
   const path = d3.geoPath(projection);
   const world = await d3.json(LAND);
   const land = topojson.feature(world, world.objects.land);
@@ -17,7 +17,7 @@ export async function globe(el, cities, { onPick }) {
   const landPath = s.append("path").datum(land).attr("class", "land");
 
   // area, not radius, is proportional to listings (lie factor 1)
-  const radius = d3.scaleSqrt().domain([0, d3.max(cities, d => d.n)]).range([0, 48]);
+  const radius = d3.scaleSqrt().domain([0, d3.max(cities, d => d.n)]).range([0, 36]);
   const nodes = cities.map(c => ({ ...c, r: radius(c.n), grow: 0 })).sort((a, b) => b.n - a.n);
   nodes.forEach((d, i) => (d.delay = i * 140));
   const ramp = ["--seq-200", "--seq-300", "--seq-400", "--seq-500", "--seq-600", "--seq-700"].map(t => `var(${t})`);
@@ -69,7 +69,8 @@ export async function globe(el, cities, { onPick }) {
     dots.attr("cx", d => d.x).attr("cy", d => d.y).attr("r", d => (on(d) ? d.r * d.grow : 0));
     anchors.attr("cx", d => d.x0).attr("cy", d => d.y0).attr("display", d => (on(d) && Math.hypot(d.x - d.x0, d.y - d.y0) > d.r * d.grow ? null : "none"));
     leaders.attr("x1", d => d.x0).attr("y1", d => d.y0).attr("x2", d => d.x).attr("y2", d => d.y).attr("display", d => (on(d) ? null : "none"));
-    const placed = new Map(placeLabels(nodes.filter(on).map(d => ({ id: d.slug, x: d.x, y: d.y, r: d.r * d.grow, text: d.city }))).map(l => [l.id, l.label]));
+    // clickable cities (New York, Singapore) are labelled first so they never lose their name
+    const placed = new Map(placeLabels(nodes.filter(on).sort((a, b) => onPick.has(b.slug) - onPick.has(a.slug)).map(d => ({ id: d.slug, x: d.x, y: d.y, r: d.r * d.grow, text: d.city }))).map(l => [l.id, l.label]));
     labels.each(function (d) {
       const l = placed.get(d.slug);
       d3.select(this).attr("display", l ? null : "none").attr("x", l?.x).attr("y", l?.y).attr("text-anchor", l?.anchor);
@@ -95,7 +96,7 @@ export async function globe(el, cities, { onPick }) {
   onEnter(el, () => { active = true; start = performance.now(); }, () => (active = false));
 
   // legend: colour groups + nested size circles
-  const lg = s.append("g").attr("transform", "translate(820,90)");
+  const lg = s.append("g").attr("transform", "translate(820,60)");
   const colourKey = lg.append("g");
   function drawKey() {
     colourKey.selectAll("*").remove();
@@ -113,7 +114,7 @@ export async function globe(el, cities, { onPick }) {
     }
   }
   drawKey();
-  const sizeKey = lg.append("g").attr("transform", "translate(0,190)");
+  const sizeKey = lg.append("g").attr("transform", "translate(0,150)");
   sizeKey.append("text").attr("class", "legend-title").text("Circle area = listings");
   const sizes = [90000, 40000, 10000];
   const base = 30 + radius(sizes[0]) * 2;
@@ -123,7 +124,7 @@ export async function globe(el, cities, { onPick }) {
     .attr("x", 120).attr("y", d => base - 2 * radius(d) + 5).text(d => `${d / 1000}k`);
   sizeKey.selectAll(".tick-line").data(sizes).join("line").attr("class", "leader")
     .attr("x1", 50).attr("x2", 112).attr("y1", d => base - 2 * radius(d)).attr("y2", d => base - 2 * radius(d));
-  lg.append("text").attr("class", "note").attr("y", 420).text("Drag to rotate · hover a city");
+  lg.append("text").attr("class", "note").attr("y", 340).text("Drag to rotate · hover a city");
 
   return {
     encode(next) {

@@ -54,7 +54,7 @@ Group 56 · Yao Sheng: charts 1–10 (about 3:00) · Shania: charts 11–20 (abo
 ### 10 · Singapore (2:45–3:05)
 *On screen:* it plays 2019 → 2026 by itself.
 
-> Singapore is stricter: no home rentals under three months. From 2019 to 2026, stays of 30 to 89 nights all but vanished. What's left splits in two: half need three months or more, and half take under a week. Those are mostly hotels and serviced apartments, which the rule doesn't cover. Over to Shania.
+> Singapore is stricter: no home rentals under three months. Each arrow goes from 2019 to 2026. Listings needing three months or more jumped from 9% to 49%, while the one-week to three-month bands all but emptied. The other half take under a week, and those are mostly hotels and serviced apartments, which the rule doesn't cover. Over to Shania.
 
 ---
 
