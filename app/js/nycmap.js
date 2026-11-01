@@ -5,7 +5,7 @@ import { svg, token, showTip, hideTip, onEnter, fmtInt, fmtMonth, parseMonth } f
 const fitTo = (geo, w, h, pad = 10) => d3.geoMercator().fitExtent([[pad, pad], [w - pad, h - pad]], geo);
 
 // Chart 4
-export function density(el, geo, points) {
+export function density(el, geo, points, boroughs) {
   const W = 1200, H = 450;
   const s = svg(el, H, W);
   const projection = fitTo(geo, 760, H);
@@ -22,6 +22,16 @@ export function density(el, geo, points) {
     .on("mousemove", (e, d) => showTip(e, `<b>${fmtInt(d.length)}</b> listings in this hexagon<br>(about 300 m across)`))
     .on("mouseleave", hideTip);
   zoomable.append("g").selectAll("path").data(geo.features).join("path").attr("class", "area-line").attr("d", path);
+  // borough names and shares on the map itself, so where the listings are reads from the chart, not the caption
+  const total = d3.sum(Object.values(boroughs), b => b.n);
+  const nudge = { Manhattan: [-28, 10, "end"], Brooklyn: [6, 26, "middle"], Queens: [34, 6, "middle"], Bronx: [0, -14, "middle"] };
+  zoomable.append("g").style("pointer-events", "none").selectAll("text").data(d3.groups(geo.features, f => f.properties.neighbourhood_group)).join("text")
+    .attr("class", "label halo").style("font-weight", 600)
+    .each(function ([name, features]) {
+      const [x, y] = projection(d3.geoCentroid({ type: "FeatureCollection", features }));
+      const [dx, dy, anchor] = nudge[name] ?? [0, 0, "middle"];
+      d3.select(this).attr("x", x + dx).attr("y", y + dy).attr("text-anchor", anchor).text(`${name} ${Math.round((100 * boroughs[name].n) / total)}%`);
+    });
   s.call(d3.zoom().scaleExtent([1, 8]).translateExtent([[0, 0], [760, H]]).extent([[0, 0], [760, H]])
     .on("zoom", e => zoomable.attr("transform", e.transform)));
 

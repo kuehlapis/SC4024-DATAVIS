@@ -2,7 +2,7 @@
 // Charts 6, 10: minimum-nights histogram that morphs between snapshots, with an outline ("ghost") of the previous one.
 import { svg, bar, showTip, hideTip } from "./common.js";
 
-export function histogram(el, { w = 1200, h = 360, top, legal, ticks, yMax, band }) {
+export function histogram(el, { w = 1200, h = 360, top, legal, ticks, yMax, band, rule }) {
   const s = svg(el, h, w);
   const x = d3.scaleBand(d3.range(1, top + 1), [70, w - 20]).paddingInner(0);
   const y = d3.scaleLinear([0, yMax], [h - 56, 20]).nice();
@@ -23,6 +23,11 @@ export function histogram(el, { w = 1200, h = 360, top, legal, ticks, yMax, band
     .call(d3.axisLeft(y).ticks(3).tickFormat(d => `${d}%`).tickSize(0).tickPadding(8));
   s.append("text").attr("class", "axis-title").attr("x", w - 20).attr("y", h - 4).attr("text-anchor", "end").text("Minimum nights");
 
+  // the law as a marked line, so the spike visibly sits on it (Kosslyn: information changes)
+  if (rule) {
+    s.append("line").attr("class", "law").attr("x1", x(legal)).attr("x2", x(legal)).attr("y1", y(0)).attr("y2", y.range()[1]);
+    s.append("text").attr("class", "annotation").attr("x", x(legal) - 8).attr("y", (y(0) + y.range()[1]) / 2 + 6).attr("text-anchor", "end").text(rule);
+  }
   const bins = d3.range(1, top + 1);
   const bars = s.append("g").selectAll("path").data(bins).join("path").attr("class", "bar")
     .style("fill", d => (d >= legal ? "var(--series-2)" : "var(--series-1)"));

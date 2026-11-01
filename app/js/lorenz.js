@@ -29,6 +29,16 @@ export function lorenz(el, snaps) {
     .text(fmtMonth(parseMonth(d.date))); // Gini is in the table, so the label stays short
   const labels = [curveLabel(first, 0.45, -8, -12, "end"), curveLabel(last, 0.7, 10, 26, "start")];
 
+  // one point on the curves in plain words (Kosslyn: appropriate knowledge): the share of listings the bottom half of hosts hold
+  const half = Math.round(n / 2), a = first.curve[half], b = last.curve[half];
+  const reading = s.append("g");
+  reading.append("line").attr("class", "crosshair").style("stroke-dasharray", "3 3").attr("x1", x(0.5)).attr("x2", x(0.5)).attr("y1", y(a)).attr("y2", y(b));
+  reading.selectAll("circle").data([[a, RAMP[0]], [b, RAMP.at(-1)]]).join("circle").attr("class", "end-dot").attr("r", 6)
+    .attr("cx", x(0.5)).attr("cy", d => y(d[0])).style("fill", d => `var(${d[1]})`);
+  reading.append("text").attr("class", "label halo").attr("x", x(0.54)).attr("y", y(0.16)).text("Bottom half of hosts:");
+  reading.append("text").attr("class", "label halo").style("font-weight", 600).attr("x", x(0.54)).attr("y", y(0.16) + 24)
+    .text(`${Math.round(a * 100)}% → ${Math.round(b * 100)}% of listings`);
+
   // stats panel
   const p = s.append("g").attr("transform", "translate(530,70)");
   p.append("text").attr("class", "hero").text(`${first.gini.toFixed(2)} → ${last.gini.toFixed(2)}`);
@@ -70,5 +80,6 @@ export function lorenz(el, snaps) {
     rows.transition().delay((d, i) => 400 + i * 1300).duration(400).style("opacity", 1);
     labels[0].transition().delay(1500).duration(400).style("opacity", 1);
     labels[1].transition().delay(400 + 3 * 1300 + 1100).duration(400).style("opacity", 1);
+    reading.interrupt().style("opacity", 0).transition().delay(400 + 3 * 1300 + 1700).duration(500).style("opacity", 1);
   });
 }

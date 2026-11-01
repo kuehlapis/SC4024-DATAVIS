@@ -115,13 +115,15 @@ def nyc(snaps: dict[str, pd.DataFrame]) -> None:
     ])
 
     survivors = s19[alive_2026].merge(s26[["id", "minimum_nights"]], on="id", suffixes=("", "_26"))
+    # share of the 2019 cohort still listed AND requiring 30+ nights in that snapshot (its own minimum nights then)
+    min30_then = lambda date: pct(s19.id.isin(snaps[date].id[snaps[date].minimum_nights >= 30]))
     survival = {
         "cohort": len(s19),
         # Jan 2024 is left out: it shows fewer 2019 listings than Sept 2026, so the file is incomplete
         "points": [
-            {"date": "2019-07", "alive": 100.0},
-            {"date": "2023-03", "alive": pct(alive_2023)},
-            {"date": "2026-09", "alive": pct(alive_2026)},
+            {"date": "2019-07", "alive": 100.0, "min30": pct(s19.minimum_nights >= 30)},
+            {"date": "2023-03", "alive": pct(alive_2023), "min30": min30_then("2023-03")},
+            {"date": "2026-09", "alive": pct(alive_2026), "min30": min30_then("2026-09")},
         ],
         "survivors": len(survivors),
         "survivors_min30_2019": pct(survivors.minimum_nights >= 30),

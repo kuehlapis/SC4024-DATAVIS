@@ -1,7 +1,7 @@
 # House Rules: video script
 Group 56 · Yao Sheng: charts 1–10 (about 3:00) · Shania: charts 11–20 (about 3:00)
 
-**Before recording:** open http://localhost:8765 at 1280×720, press F11 for full screen, and scroll through once so every chart has loaded. Move between scenes with ↓ / ↑, jump to an act with 1–3, and press **Space** for a scene's main action (switch the globe's colour, Play the slider, replay the survival map, switch Singapore's year). Let each animation start before you talk over it. Refreshing keeps you on the same scene, which helps with retakes.
+**Before recording:** open http://localhost:8765 at 1280×720, press F11 for full screen, and scroll through once so every chart has loaded. Move between scenes with ↓ / ↑, jump to an act with 1–3, and press **Space** for a scene's main action (switch the world map's colour, Play the slider, replay the survival map, switch Singapore's year). Let each animation start before you talk over it. Refreshing keeps you on the same scene, which helps with retakes.
 
 ---
 
@@ -16,8 +16,8 @@ Group 56 · Yao Sheng: charts 1–10 (about 3:00) · Shania: charts 11–20 (abo
 
 > Our project is **House Rules: how cities shape Airbnb**. Cities set rules for Airbnb, like licences and minimum stays. Do those rules actually change the market?
 
-### 1 · Globe (0:15–0:35)
-*On screen:* let it spin. Click **Listings**, then **Rules**.
+### 1 · World map (0:15–0:35)
+*On screen:* let the circles grow. Click **Listings**, then **Rules**.
 
 > Here are sixteen cities from Inside Airbnb, September 2026. Circle area is the number of listings: London has 92,000, Singapore just 3,000. Colour shows each city's type of rules, *[click Listings]* or we can colour by market size instead.
 
@@ -41,10 +41,10 @@ Group 56 · Yao Sheng: charts 1–10 (about 3:00) · Shania: charts 11–20 (abo
 
 > Which listings disappeared? Matching listing IDs, only 15% of the 2019 listings are still listed today, shown in orange.
 
-### 9 · Survival curve (2:05–2:20)
-*On screen:* let the line draw.
+### 9 · Survival stacked bars (2:05–2:20)
+*On screen:* let the bars rise one by one.
 
-> They fell to 32% by 2023 and 15% by 2026; COVID explains part of the early drop. But 92% of the survivors now need thirty-plus nights. They survived by becoming monthly rentals.
+> Each bar is all 48,895 listings from 2019. Two-thirds were gone by 2023, before enforcement; COVID is part of that. By 2026 only 15% remain, and almost all are orange: they survived by becoming monthly rentals.
 
 ### 3 · Lorenz curves (2:20–2:45)
 *On screen:* let the curves bend one by one.
@@ -54,7 +54,7 @@ Group 56 · Yao Sheng: charts 1–10 (about 3:00) · Shania: charts 11–20 (abo
 ### 10 · Singapore (2:45–3:05)
 *On screen:* it plays 2019 → 2026 by itself.
 
-> Singapore is stricter: no home rentals under three months. Each arrow goes from 2019 to 2026. Listings needing three months or more jumped from 9% to 49%, while the one-week to three-month bands all but emptied. The other half take under a week, and those are mostly hotels and serviced apartments, which the rule doesn't cover. Over to Shania.
+> Singapore is stricter: no home rentals under three months. Each line runs from 2019 on the left to 2026 on the right. Listings needing three months or more jumped from 9% to 49%, while the one-week to three-month bands all but emptied. The other half take under a week, and those are mostly hotels and serviced apartments, which the rule doesn't cover. Over to Shania.
 
 ---
 

@@ -1,1 +1,1 @@
-{"cohort":48895,"points":[{"date":"2019-07","alive":100.0},{"date":"2023-03","alive":32.1},{"date":"2026-09","alive":15.0}],"survivors":7346,"survivors_min30_2019":12.7,"survivors_min30_2026":92.0}
+{"cohort":48895,"points":[{"date":"2019-07","alive":100.0,"min30":9.2},{"date":"2023-03","alive":32.1,"min30":21.7},{"date":"2026-09","alive":15.0,"min30":13.8}],"survivors":7346,"survivors_min30_2019":12.7,"survivors_min30_2026":92.0}

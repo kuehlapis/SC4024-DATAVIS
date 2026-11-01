@@ -51,7 +51,7 @@
   </section>
 
   <section id="s-world" data-act="1">
-    <header class="reveal"><span class="act">Act 1 · The rules</span><h2>How big is each city's Airbnb market, and what rules does it live under?</h2></header>
+    <header class="reveal"><span class="act">Act 1 · The rules</span><h2>How big is each city's Airbnb market, and what rules does it live under? <span class="method">(symbol map)</span></h2></header>
     <div class="controls reveal" id="encode" role="group" aria-label="Colour by">
       <span>Colour by</span>
       <button data-mode="group" aria-pressed="true">Rules</button>
@@ -63,21 +63,21 @@
   </section>
 
   <section id="s-rules" data-act="1">
-    <header class="reveal"><span class="act">Act 1 · The rules</span><h2>Does the data itself sort cities by their laws?</h2></header>
+    <header class="reveal"><span class="act">Act 1 · The rules</span><h2>Does the data itself sort cities by their laws? <span class="method">(bubble scatter plot · k-means clustering)</span></h2></header>
     <div id="c2" class="figure"></div>
     <p class="caption reveal">Without being told about laws, k-means splits the 16 cities into <strong>three groups that match their laws</strong>: open, minimum-stay and licence. The fit is loose (silhouette 0.32).</p>
     <a class="next reveal" href="#s-nyc">The rules leave a fingerprint. But one snapshot can't show cause: for that we need a city before and after a law. New York.</a>
   </section>
 
   <section id="s-nyc" data-act="2">
-    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Where do New York's Airbnbs cluster?</h2></header>
+    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Where do New York's Airbnbs cluster? <span class="method">(heatmap on a map · hexagonal bins)</span></h2></header>
     <div id="c4" class="figure"></div>
     <p class="caption reveal">Hexagons count listings in September 2026; darker means more. Most are in <strong>Manhattan (46%)</strong> and <strong>Brooklyn (34%)</strong>.</p>
     <a class="next reveal" href="#s-law">In 2022 New York passed Local Law 18, enforced from September 2023: stays under 30 nights need a city registration and the host at home. Watch what happened.</a>
   </section>
 
   <section id="s-law" data-act="2">
-    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Did New York's law change the market?</h2></header>
+    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Did New York's law change the market? <span class="method">(linked multiple views)</span></h2></header>
     <div class="controls reveal">
       <button id="play" class="primary">▶ Play 2019 → 2026</button>
       <div class="slider">
@@ -89,12 +89,12 @@
     <div class="linked">
       <div>
         <div id="c5" class="figure"></div>
-        <p class="key"><i class="sw s1"></i>Under 30 nights <i class="sw s2"></i>30+ nights</p>
+        <p class="key"><span class="method">(point distribution map)</span> <i class="sw s1"></i>Under 30 nights <i class="sw s2"></i>30+ nights</p>
       </div>
       <div>
-        <h3>Minimum nights <span>outline = previous snapshot</span></h3>
+        <h3>Minimum nights <span class="method">(histogram)</span> <span>outline = previous snapshot</span></h3>
         <div id="c6" class="figure"></div>
-        <h3>Share at 30+ nights, by borough <span>band = current snapshot</span></h3>
+        <h3>Share at 30+ nights, by borough <span class="method">(line chart)</span> <span>band = current snapshot</span></h3>
         <div id="c7" class="figure"></div>
       </div>
     </div>
@@ -103,34 +103,35 @@
   </section>
 
   <section id="s-survival-map" data-act="2">
-    <header class="reveal"><span class="act">Act 2 · New York</span><h2>What happened to the 2019 listings?</h2></header>
+    <header class="reveal"><span class="act">Act 2 · New York</span><h2>What happened to the 2019 listings? <span class="method">(point distribution map · highlight)</span></h2></header>
     <div id="c8" class="figure"></div>
     <p class="key reveal"><i class="sw s2"></i>Still listed in 2026 <i class="sw neutral"></i>Gone</p>
     <a class="next reveal" href="#s-survival">Only 15% are left. How fast did the rest go?</a>
   </section>
 
   <section id="s-survival" data-act="2">
-    <header class="reveal"><span class="act">Act 2 · New York</span><h2>How fast did the 2019 listings disappear?</h2></header>
+    <header class="reveal"><span class="act">Act 2 · New York</span><h2>How fast did the 2019 listings disappear? <span class="method">(100% stacked bar chart)</span></h2></header>
     <div id="c9" class="figure"></div>
-    <p class="caption reveal">Listings are matched by ID across snapshots. Part of the 2019–23 drop is COVID, but the switch to 30+ nights is the law's mark: <strong>most survivors only stayed by switching</strong>.</p>
+    <p class="key reveal"><i class="sw sq s2"></i>Still listed, 30+ nights <i class="sw sq s1"></i>Still listed, shorter stays <i class="sw sq gone"></i>Gone · bars = all 48,895 July 2019 listings</p>
+    <p class="caption reveal">Listings are matched by ID across snapshots. <strong>Two-thirds were gone by 2023</strong>, before the law was enforced (COVID is part of that drop). By 2026, 92% of the survivors need 30+ nights: <strong>they stayed by switching</strong>.</p>
     <a class="next reveal" href="#s-concentration">Fewer listings, almost all monthly. But who runs the ones that are left: ordinary hosts or big operators?</a>
   </section>
 
   <section id="s-concentration" data-act="2">
-    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Did the law bring back ordinary hosts?</h2></header>
+    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Did the law bring back ordinary hosts? <span class="method">(Lorenz curves: cumulative line chart)</span></h2></header>
     <div id="c3" class="figure"></div>
     <p class="caption reveal"><strong>No.</strong> The curve bends further from equality with every snapshot: the market became <strong>more concentrated, not less</strong>.</p>
     <a class="next reveal" href="#s-sg">Is New York a one-off? Singapore's rule is stricter still.</a>
   </section>
 
   <section id="s-sg" data-act="3">
-    <header class="reveal"><span class="act">Act 3 · Singapore</span><h2>What does a 3-month rule do to a market?</h2></header>
+    <header class="reveal"><span class="act">Act 3 · Singapore</span><h2>What does a 3-month rule do to a market? <span class="method">(slope chart)</span></h2></header>
     <div class="controls reveal" id="sg-toggle" role="group" aria-label="Snapshot">
       <button data-i="0" aria-pressed="true">Aug 2019</button>
       <button data-i="1" aria-pressed="false">Sept 2026</button>
     </div>
     <div id="c10" class="figure"></div>
-    <p class="key reveal"><i class="sw hollow"></i>Aug 2019 → <i class="sw s1"></i><i class="sw s2"></i>Sept 2026 · blue: under 3 months · orange: 3 months +</p>
+    <p class="key reveal"><i class="sw s1"></i>Under 3 months (banned for homes) <i class="sw s2"></i>3 months + (legal for homes)</p>
     <p class="caption reveal">Singapore bans home rentals under 3 months. By 2026, <strong>3 months + grew from 9% to 49%</strong> of listings, and the 1–4 week and 1–3 month bands all but emptied. About 80% of the under-a-week listings are hotels, hostels or serviced apartments, which the rule doesn't cover.</p>
     <a class="next reveal" href="#s-end">So what did we learn?</a>
   </section>

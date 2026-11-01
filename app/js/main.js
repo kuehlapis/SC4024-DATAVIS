@@ -50,11 +50,11 @@ d3.selectAll("#encode button").on("click", function () {
 });
 
 clusters($("c2"), cities);
-density($("c4"), geo, points["2026-09"]);
+density($("c4"), geo, points["2026-09"], snaps.at(-1).boroughs);
 
 // Charts 5-7: one slider drives the map, the histogram and the borough lines (linked views)
 const map = dotMap($("c5"), geo, points);
-const nycHist = histogram($("c6"), { w: 710, h: 165, top: 45, legal: 30, ticks: [1, 7, 14, 30, 45], yMax: d3.max(snaps, d => d3.max(d.hist)) * 1.15 });
+const nycHist = histogram($("c6"), { w: 710, h: 165, top: 45, legal: 30, ticks: [1, 7, 14, 30, 45], rule: "Law: 30-night minimum →", yMax: d3.max(snaps, d => d3.max(d.hist)) * 1.15 });
 const lines = boroughs($("c7"), snaps);
 const slider = $("slider");
 d3.select("#slider-labels").selectAll("span").data(snaps).join("span")

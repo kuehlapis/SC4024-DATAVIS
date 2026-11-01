@@ -14,7 +14,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 | Rubric asks | How we meet it | Evidence |
 |---|---|---|
 | **Variety** of chart types covered in the course | 15 chart types across all 4 course families, including every core type in Ch 5 (line, bar, stacked bar, scatter/bubble, heatmap, histogram, violin) and types from Ch 9–15 (horizon graph, parallel coordinates, hierarchical treemap, proportional symbol map, text visualisation, dashboard) | §3 coverage line |
-| **Appropriate** for the data | Each chart type matches its data: lines for time (7, 9), horizon graph for many time series (13), bars for categories (12), histograms for distributions (6, 17), arrow chart for before→after shares (10), Lorenz curve for inequality (3), scatter for relationships (2), parallel coordinates for many variables (18), heatmap for two categorical axes (16), treemap for hierarchy (11), diverging bars for word comparison (19) | §3 table |
+| **Appropriate** for the data | Each chart type matches its data: lines for time (7), 100% stacked bars for a cohort shrinking over snapshots (9), horizon graph for many time series (13), bars for categories (12), histograms for distributions (6, 17), slope chart for before→after shares (10), Lorenz curve for inequality (3), scatter for relationships (2), parallel coordinates for many variables (18), heatmap for two categorical axes (16), treemap for hierarchy (11), diverging bars for word comparison (19) | §3 table |
 | **Correct** | Every ✅ number is verified on the real data; limits are stated (clusters are loose: silhouette 0.32; Jan 2024 file is incomplete and excluded from survival; COVID uses reviews of listings still live) | §3 answers · §2 · §4b |
 | Visuals **convey the intended message** | Each chart answers one stated question, and each scene carries one message in the "House Rules" story | §3 questions · §6 |
 | Considers **human visual perception** | Mackinlay ranking (position/length for numbers), Tufte's lie factor = 1 and high data-ink, no 3D for values (1), pre-attentive highlight (8), Gestalt proximity (2) and figure-ground (4), ColorBrewer colour-blind-safe palettes (3–9 steps), symbols sized by area, bars from zero, ≥ 24px text at 720p | §3 perception rules |
@@ -23,7 +23,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 ### Techniques (30%)
 | Rubric asks | How we meet it | Evidence |
 |---|---|---|
-| Effective **animation** | Morphing histograms with a "ghost" of the previous state (6), arrows growing from 2019 to 2026 values (10), staged reveals (1, 2), fade-out of vanished listings (8) | §4 |
+| Effective **animation** | Morphing histograms with a "ghost" of the previous state (6), slope lines growing from 2019 to 2026 values (10), staged reveals (1, 2), fade-out of vanished listings (8) | §4 |
 | Effective **sequencing** | Fixed story order following Shneiderman's mantra: overview (globe) → zoom and filter (city, slider) → details on demand (tooltips) | §6 · §4 |
 | Effective **interactivity** | All 7 of Yi et al.'s interaction types (§4a), including brushing and linking (2 ↔ 18), time slider (5), drill-down treemap (11), tooltips | §4a |
 | **Technical sophistication** | Five analysis methods: k-means clustering, bunching analysis, Gini/Lorenz concentration, cohort survival via record linkage, text comparison of listing descriptions (§4b); four datasets stitched into one timeline; animated linked views (plus 3D map design, §7) | §4 · §4b |
@@ -34,7 +34,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 ### Novelty (20%)
 | Rubric asks | How we meet it | Evidence |
 |---|---|---|
-| **Novel features** in the visualisation | "Aligned at the law" histograms (17); Rulebook heatmap (16); NYC Lorenz curves bending over time (3); clusters forming from data, explained by parallel coordinates (2, 18); survival curve + map (8, 9); "Two vocabularies" text chart (19); seasonal clocks (14) | §5 |
+| **Novel features** in the visualisation | "Aligned at the law" histograms (17); Rulebook heatmap (16); NYC Lorenz curves bending over time (3); clusters forming from data, explained by parallel coordinates (2, 18); survival stacked bars + map (8, 9); "Two vocabularies" text chart (19); seasonal clocks (14) | §5 |
 | **Originality in the visualisation approach** | Research methods (clustering, bunching, Gini, cohort survival, text comparison) applied to Airbnb across 16 cities and 4 NYC snapshots | §4b · §5 |
 | **Originality in how the message is communicated** | One "House Rules" story told from globe to street (§7), instead of a gallery of separate charts; numbers and listing text point to the same conclusion | §6 · §7 |
 | **Not imitating others** on the same data | We avoid the usual "price by neighbourhood" charts; we cite Inside Airbnb's own NYC law analysis and claim the visual method and cross-city view as ours | §5 |
@@ -61,7 +61,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 
 | # | Chart | Question → answer | Course reference |
 |---|---|---|---|
-| 1 | **Proportional circle map of cities** on the globe: circle area = number of listings, colour = regulation group (from chart 2's k-means); circles nudged apart where they overlap (Europe) | How big is each city's market, and what rules does it live under? ✅ London 92k and Paris 77k down to Singapore 3k; colours preview the 3 groups | Ch 11 symbol map / Dorling cartogram · Ch 8.1 Tufte (no 3D for values) |
+| 1 | **Proportional circle map of cities** on an equal-area world map (all 16 visible at once; replaced the spinning globe, which hid half the cities): circle area = number of listings, colour = regulation group (from chart 2's k-means); circles nudged apart where they overlap (Europe) | How big is each city's market, and what rules does it live under? ✅ London 92k and Paris 77k down to Singapore 3k; colours preview the 3 groups | Ch 11 symbol map / Dorling cartogram · Ch 8.1 Tufte (no 3D for values) |
 | 2 | **Bubble scatter with data-found clusters**: licence % vs 30+ nights %, coloured by k-means group | Does the data itself sort cities by their laws? ✅ k-means finds 3 groups: **open** (London, Rio, Cape Town, Mexico City, Bangkok), **minimum-stay** (NYC, Singapore, Hong Kong, Istanbul), **licence** (Amsterdam, Paris, Lisbon, Rome, Sydney, Tokyo, Barcelona). Loose (silhouette 0.32) | Ch 5-3 bubble plot (size by area) · Gestalt proximity |
 | 3 | **Lorenz curves**: NYC, animated across the 4 snapshots | Did the law bring back ordinary hosts? ✅ **No**: Gini 0.22 → 0.43; top 1% of hosts went from 10% → 24% of listings; single-listing hosts 66% → 43% | Distribution, beyond the slides · Kosslyn information changes |
 | 4 | **Density map** of NYC (hexagon columns) | Where do NYC's Airbnbs cluster? ✅ Manhattan 46% and Brooklyn 34% of 2026 listings; top areas Bedford-Stuyvesant, Midtown, Williamsburg, Hell's Kitchen | Ch 5-3 binning · Ch 6-2 figure-ground |
@@ -69,8 +69,8 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 | 6 | **Morphing histogram**: minimum nights, with a faint ghost of the previous snapshot | ✅ 9% (2019) → 47% (Mar 2023) → 81% (Sept 2026) need 30+ nights: the "30-night wall". (The 85% sometimes quoted is the incomplete Jan 2024 file) | Ch 5-4 histogram (1-night bins) · Ch 8.2 animation is weak for comparison, so keep the old state visible |
 | 7 | **Borough timeline** (line chart) | Did hosts move before enforcement? ✅ yes, ~half by Mar 2023; Manhattan first | Ch 5-1 line chart · Playfair (Ch 3) · Ch 9 linear time |
 | 8 | **Survival map**: 85% fade, 15% glow | What happened to 2019 listings? ✅ only 15% survive | Ch 6-1 pre-attentive pop-out · Kosslyn salience |
-| 9 | **Survival curve** (step line) of the 2019 cohort | How fast did 2019 listings disappear? ✅ 100% → 32% (2023) → 15% (2026); survivors went 12.7% → 92% at 30+ nights | Ch 5-1 line chart for time |
-| 10 | **Singapore arrow chart**: one row per minimum-stay band, arrow from Aug 2019 share to Sept 2026 share; listings tile 7,907 → 3,208 | What did the 3-month rule do? ✅ 3 months + grew 9% → 49%; 1–4 weeks 16% → 2%; 30–89 nights 6.8% → 0.5% | Ch 3 slope chart (Fry) · dumbbell for before/after |
+| 9 | **Survival 100% stacked bars**: one bar per snapshot (all 48,895 July 2019 listings), split still listed 30+ nights / shorter / gone; a dashed line joins the listed tops; gaps say how much went and how long it took | How fast did 2019 listings disappear? ✅ 100% → 32% (2023) → 15% (2026); 68% gone in 3.7 years, 17% more in 3.5; survivors at 30+ nights 9% → 22% → 14% of the cohort (92% of survivors) | Ch 5-2 stacked bar chart · Gestalt connectedness (Ch 6-2) · staged transitions |
+| 10 | **Singapore slope chart**: one line per minimum-stay band from its Aug 2019 share (left axis) to its Sept 2026 share (right axis); listing counts under each date | What did the 3-month rule do? ✅ 3 months + grew 9% → 49%; 1–4 weeks 16% → 2%; 30–89 nights 6.8% → 0.5% | Ch 3 slope chart (Ben Fry) · Ch 9 slopegraph |
 | 11 | **Hierarchical treemap**: Singapore room type → property type, click to drill down | Who's left? ✅ hotels & serviced apartments | Ch 12 squarified treemap · Wattenberg's Map of the Market (Ch 3) |
 | 12 | **100% stacked bars**: active / dormant / never reviewed | Do strict rules leave dead listings? ✅ Singapore 28% active vs Tokyo 83% | Ch 5-2 stacked bar · ordered colour ramp |
 | 13 | **COVID horizon graph**: one thin row per city, monthly reviews as % of 2019 | Who did COVID hit hardest? ✅ Amsterdam 1% of 2019 vs Singapore 26%. Caption: "reviews of listings still live today" | Ch 9 horizon graph (many series in little height, readable at 720p) |
@@ -90,7 +90,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 - Check the Istanbul, Hong Kong, Barcelona and Sydney laws before narrating.
 - Barcelona (13%) and Singapore (6%) have missing minimum stays, so their percentages exclude those listings.
 
-**Coverage:** all 4 course families: comparison (1, 7, 9, 10, 13, 19), composition (8, 11, 12), relation (2, 4, 5, 16, 18), distribution (3, 6, 15, 17).
+**Coverage:** all 4 course families: comparison (1, 7, 10, 13, 19), composition (8, 9, 11, 12), relation (2, 4, 5, 16, 18), distribution (3, 6, 15, 17).
 **Perception rules (Ch 3, 6, 7, 8.1):** position/length for numbers, hue only for categories, ColorBrewer colour-blind-safe palettes with 3–9 steps, no red for "good" (red can read as luck/prosperity to an Asian audience, so we use it only for loss), lie factor = 1 (symbols scaled by area, bars from zero), high data-ink (no chart junk), one highlight colour per scene, one message per scene, text ≥ 24px at 720p.
 **Not used, on purpose:** neighbourhood choropleth (large areas look more important, Ch 11), word cloud (sizes hard to compare, Ch 15), network graph (repeats the concentration point, Ch 13).
 
@@ -99,7 +99,7 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 ## 4. Techniques (30%)
 | Technique | Where |
 |---|---|
-| **Morphing transitions** (a chart animates between states) | Chart 6 steps through snapshots; chart 10's arrows grow from 2019 to 2026; Lorenz curve bends (3); histograms slide into alignment (17) |
+| **Morphing transitions** (a chart animates between states) | Chart 6 steps through snapshots; chart 10's slope lines grow from 2019 to 2026; Lorenz curve bends (3); histograms slide into alignment (17) |
 | **Ghost of previous state** | Chart 6 keeps a faint outline of the last snapshot, so viewers compare rather than remember |
 | **Staged transitions** (Heer & Robertson) | Every animation changes one thing at a time: move first, then morph, then recolour |
 | **Time slider** | Chart 5 (2019 → 2023 → 2024 → 2026) |
@@ -143,7 +143,7 @@ Listing *titles* were too short and generic to show a signal (1.3% → 1.9% for 
 3. **Bunching at the legal line:** "aligned at the law" histograms show hosts comply at *exactly* the minimum, across cities (272× excess at 30 nights in NYC).
 4. **The counter-intuitive climax:** NYC's law didn't bring back ordinary hosts; it concentrated the market (Gini 0.22 → 0.43).
 5. **Two kinds of evidence, one conclusion:** the listings' own words confirm the takeover: 30+ night listings read like furnished monthly rentals ("furnished" 5× more common).
-6. **Listings tracked over 7 years** across 4 stitched snapshots: survival curve and map.
+6. **Listings tracked over 7 years** across 4 stitched snapshots: survival stacked bars and map.
 7. **Laws visible as distribution shapes:** NYC's 30-night wall, Singapore's empty gap, the Rulebook heatmap.
 8. **Seasonal clocks** showing the hemisphere flip at a glance.
 

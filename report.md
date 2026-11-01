@@ -14,13 +14,13 @@ Cities regulate Airbnb in different ways: licences, minimum stays, registration.
 ## 3. Visualisations and story (charts 1–10, Yao Sheng)
 | # | Chart (course link) | Question → answer |
 |---|---|---|
-| 1 | Proportional circles on a globe (Ch 11; Dorling) | How big is each market? London 92k → Singapore 3k |
+| 1 | Proportional circles on an equal-area world map (Ch 11; Dorling) | How big is each market? London 92k → Singapore 3k |
 | 2 | Bubble scatter + k-means groups (Ch 5-3) | Does the data sort cities by law? Yes: open, minimum-stay, licence (silhouette 0.32) |
 | 4 | Hexbin density map (Ch 5-3, 11) | Where are NYC's listings? Manhattan 46%, Brooklyn 34% |
 | 5–7 | Dot map + histogram + borough lines, one slider (Ch 8.2, 9) | Did the law change NYC? 30+ night listings 9% → 47% → 81% |
-| 8–9 | Survival map + step curve (Ch 6-1, 5-1) | What happened to 2019 listings? Only 15% survive; 92% of survivors now need 30+ nights |
+| 8–9 | Survival point distribution map + 100% stacked bars per snapshot (Ch 11, 6-1, 5-2) | What happened to 2019 listings? Only 15% survive; 92% of survivors now need 30+ nights |
 | 3 | Lorenz curves (distribution) | Did ordinary hosts come back? No: Gini 0.22 → 0.43; top 1% of hosts 10% → 24% of listings |
-| 10 | Arrow (dumbbell) chart of stay bands (Ch 3 slope chart) | What does a 3-month rule do? 3 months + grows 9% → 49%; 30–89 nights 6.8% → 0.5% |
+| 10 | Slope chart of stay bands (Ch 3 Fry's slope chart; Ch 9 slopegraph) | What does a 3-month rule do? 3 months + grows 9% → 49%; 30–89 nights 6.8% → 0.5% |
 | 11–20 | *[Shania: one row per chart]* | |
 
 **Perception choices:** area (not radius) for circle size; position on a common scale for every exact value; one colour-blind-checked categorical palette (blue, orange, aqua), validated in light and dark mode; one highlight per scene, with other series in grey; direct labels instead of legends where possible; no 3D for values.
@@ -36,14 +36,14 @@ Cities regulate Airbnb in different ways: licences, minimum stays, registration.
 
 ## 5. Techniques and tools
 - **Animation:** staged transitions (Heer & Robertson): bubbles move, then get labels, then colour; histograms morph with a ghost outline of the previous snapshot; Lorenz curves bend from one snapshot to the next.
-- **Interactivity (Yi et al.):** select (click a city to jump to its scene), explore (zoom/pan maps, drag the globe), encode (switch colour between rules and size), filter (time slider), connect (one slider drives three linked views), elaborate (tooltips on every chart).
+- **Interactivity (Yi et al.):** select (click a city to jump to its scene), explore (zoom/pan the density map), encode (switch colour between rules and size), filter (time slider), connect (one slider drives three linked views), elaborate (tooltips on every chart).
 - **Sequencing:** overview → zoom → details on demand (Shneiderman), with a bridge question at the end of each scene leading into the next.
 - **Analysis methods:** k-means clustering, Gini/Lorenz concentration, cohort survival through record linkage.
 - **Tools:** Python (pandas, scikit-learn) for cleaning and analysis; D3.js v7 with d3-hexbin and TopoJSON for an interactive web app; HTML Canvas for maps with up to 49k points; [recording/editing tool] for the video.
 
 ## 6. Technical challenges
 - **Data over time:** Inside Airbnb only offers the latest snapshot for free, so we combined it with archived copies, matched listings by ID, and checked each file for completeness (which is how the Jan 2024 problem was found).
-- **Overlapping marks:** European cities overlap on the globe, so circles are pushed apart with leader lines back to their true positions, and a label-placement routine avoids collisions while the globe spins.
+- **Overlapping marks:** European cities overlap on the world map, so circles are pushed apart with leader lines back to their true positions, and a label-placement routine avoids collisions; the largest and smallest markets are labelled with their size.
 - **Too many points:** 49k listings per snapshot are drawn on a canvas instead of SVG and crossfaded between snapshots; the density map bins them into hexagons.
 - **720p legibility:** every scene fits one screen and the charts resize to the space left, so captions stay readable in the video.
 

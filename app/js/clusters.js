@@ -12,7 +12,8 @@ export function clusters(el, { cities, silhouette }) {
   const r = d3.scaleSqrt([0, d3.max(cities, d => d.n)], [0, 26]);
   axes(s, x, y, {
     xTicks: 5, yTicks: 5, xFormat: d => `${d}%`,
-    xLabel: "Listings showing a licence number", yLabel: "Listings requiring 30+ nights",
+    // axis titles name the rule each direction stands for, so the groups read as law types straight from the chart
+    xLabel: "Listings showing a licence number  →  licence cities", yLabel: "Listings requiring 30+ nights  ↑  minimum-stay cities",
   });
 
   const order = [...cities].sort((a, b) => b.n - a.n); // big bubbles behind small ones

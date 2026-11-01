@@ -108,6 +108,10 @@ header { display: flex; flex-direction: column; gap: 4px; }
 h2 { margin: 0; font: 600 clamp(24px, 2.6vw, 36px)/1.15 var(--serif); letter-spacing: -0.01em; }
 h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; color: var(--text-primary); }
 h3 span { font-weight: 400; color: var(--text-muted); margin-left: 6px; font-size: 15px; }
+/* the chart's method, beside its title, so the chart type is named on screen */
+.method { font: 500 17px var(--sans); color: var(--text-muted); letter-spacing: 0; white-space: nowrap; }
+h2 .method { margin-left: 8px; vertical-align: 0.2em; }
+h3 .method, .key .method { margin-left: 0; font-size: 15px; }
 .act, .eyebrow { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .caption { margin: 0; color: var(--text-secondary); font-size: 20px; max-width: 62em; }
 .count { color: var(--text-secondary); font-variant-numeric: tabular-nums; margin: 0; }
@@ -145,6 +149,8 @@ button[aria-pressed="true"], button.primary { background: var(--text-primary); c
 .key { margin: 0; color: var(--text-secondary); font-size: 16px; display: flex; align-items: center; gap: 8px; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 10px; }
 .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.neutral { background: var(--text-muted); }
+.sw.sq { border-radius: 3px; }
+.sw.gone { background: var(--surface-2); border: 1px solid var(--baseline); box-sizing: border-box; }
 .sw.hollow { background: none; border: 2px solid var(--text-muted); box-sizing: border-box; }
 .sw.s1 + .sw.s2 { margin-left: 3px; }
 
@@ -191,6 +197,10 @@ h1 { margin: 0; font: 600 clamp(56px, 7vw, 88px)/0.95 var(--serif); letter-spaci
 .chart .label.muted { fill: var(--text-muted); }
 .chart .annotation { fill: var(--text-muted); font-size: 17px; }
 .chart .hero { fill: var(--text-primary); font-size: 56px; font-weight: 600; }
+.gone-seg { stroke: var(--baseline); stroke-width: 1px; }
+.chart .seg-label { fill: #fff; font-size: 18px; font-weight: 600; }
+.join { fill: none; stroke: var(--text-muted); stroke-width: 1.5px; stroke-dasharray: 5 4; }
+.chart .stat { fill: var(--text-primary); font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .chart .th { fill: var(--text-muted); font-size: 17px; }
 .chart .num { fill: var(--text-primary); font-variant-numeric: tabular-nums; }
 .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }

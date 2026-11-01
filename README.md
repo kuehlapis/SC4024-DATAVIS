@@ -13,7 +13,7 @@ An interactive data story for SC4024 (Group 56). Cities regulate Airbnb with lic
 ## The story
 | Act | Charts | Finding |
 |---|---|---|
-| **1 · The rules** | Globe of 16 cities · k-means clusters | Using listing data alone, k-means sorts the cities into three groups that match their laws: open, minimum-stay and licence |
+| **1 · The rules** | World map of 16 cities · k-means clusters | Using listing data alone, k-means sorts the cities into three groups that match their laws: open, minimum-stay and licence |
 | **2 · New York** | Density map · slider with 3 linked views · survival map and curve · Lorenz curves | After Local Law 18, listings requiring 30+ nights went 9% → 81%; only 15% of 2019 listings survive; the market became *more* concentrated (Gini 0.22 → 0.43) |
 | **3 · Singapore** | Before/after histogram | The 3-month rule empties the 30–89 night range (6.8% → 0.5%) |
 
