@@ -6,6 +6,15 @@ import { lorenz } from "./lorenz.js";
 import { density, dotMap, survivalMap } from "./nycmap.js";
 import { histogram } from "./histogram.js";
 import { bands } from "./bands.js";
+import { treemap } from "./treemap.js";
+import { activity } from "./activity.js";
+import { horizon } from "./horizon.js";
+import { seasons } from "./seasons.js";
+import { violins } from "./violins.js";
+import { heatmap, aligned } from "./rulebook.js";
+import { parallel } from "./parallel.js";
+import { vocab } from "./vocab.js";
+import { dashboard } from "./dashboard.js";
 import { boroughs } from "./boroughs.js";
 import { survival } from "./survival.js";
 
@@ -35,9 +44,10 @@ $("theme").addEventListener("click", () => {
 });
 
 const load = name => d3.json(`data/${name}`);
-const [cities, lorenzData, points, snaps, survivalData, sg, geo] = await Promise.all([
+const [cities, lorenzData, points, snaps, survivalData, sg, geo, sgTree, active, reviewData, ratingData, rules, words] = await Promise.all([
   load("cities.json"), load("nyc_lorenz.json"), load("nyc_points.json"), load("nyc_snapshots.json"),
   load("nyc_survival.json"), load("sg_snapshots.json"), load("nyc_neighbourhoods.geojson").then(rewind),
+  load("sg_treemap.json"), load("activity.json"), load("reviews.json"), load("ratings.json"), load("rulebook.json"), load("vocab.json"),
 ]);
 const scrollTo = id => () => $(id).scrollIntoView({ behavior: "smooth" });
 
@@ -92,13 +102,26 @@ d3.selectAll("#sg-toggle button").on("click", (e) => setSg(+e.currentTarget.data
 let sgTimer = null;
 onEnter($("c10"), () => { clearTimeout(sgTimer); setSg(0); sgTimer = setTimeout(() => setSg(1), 2200); });
 
-// Keyboard for recording: ↑/↓ step scenes, 1–3 jump to an act, Space runs the current scene's main action
+// Charts 11-20
+const whoLeft = treemap($("c11"), sgTree);
+heatmap($("c16"), rules);
+aligned($("c17"), rules);
+parallel($("c18"), cities);
+vocab($("c19"), words);
+activity($("c12"), active, cities.cities);
+horizon($("c13"), reviewData);
+seasons($("c14"), reviewData.seasons);
+violins($("c15"), ratingData);
+dashboard({ rulebook: rules, survival: survivalData, lorenz: lorenzData });
+
+// Keyboard for recording: ↑/↓ step scenes, 1–5 jump to an act, Space runs the current scene's main action
 const pressOther = sel => document.querySelector(`${sel} button[aria-pressed="false"]`).click();
 const actions = {
   "s-world": () => pressOther("#encode"),
   "s-law": () => $("play").click(),
   "s-survival-map": () => fade.play(),
   "s-sg": () => pressOther("#sg-toggle"),
+  "s-sg-who": () => whoLeft.toggle(),
 };
 addEventListener("keydown", e => {
   if (e.target === slider || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -106,7 +129,7 @@ addEventListener("keydown", e => {
     if (e.target.closest?.("button, a") && scenes[current].contains(e.target)) return; // let the focused control act
     e.preventDefault();
     actions[scenes[current].id]?.();
-  } else if (["1", "2", "3"].includes(e.key)) {
+  } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
     document.querySelector(`.acts a[data-act="${e.key}"]`).click();
   } else if (["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(e.key)) {
     e.preventDefault();

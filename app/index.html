@@ -26,6 +26,8 @@
       <li><a href="#s-world" data-act="1"><span>1</span>The rules</a></li>
       <li><a href="#s-nyc" data-act="2"><span>2</span>New York</a></li>
       <li><a href="#s-sg" data-act="3"><span>3</span>Singapore</a></li>
+      <li><a href="#s-rulebook" data-act="4"><span>4</span>Rulebook</a></li>
+      <li><a href="#s-ghost" data-act="5"><span>5</span>Side effects</a></li>
     </ol>
     <span id="scene-count" class="count" aria-live="polite"></span>
     <button id="theme" type="button" aria-label="Switch light or dark theme">Dark</button>
@@ -46,6 +48,8 @@
       <li><a href="#s-world"><span class="card-num">Act 1</span><b>The rules</b>16 cities, one snapshot (Sept 2026)</a></li>
       <li><a href="#s-nyc"><span class="card-num">Act 2</span><b>New York</b>A 30-night law, followed from 2019 to 2026</a></li>
       <li><a href="#s-sg"><span class="card-num">Act 3</span><b>Singapore</b>A 3-month rule</a></li>
+      <li><a href="#s-rulebook"><span class="card-num">Act 4</span><b>The rulebook</b>Every city's law, in its listings</a></li>
+      <li><a href="#s-ghost"><span class="card-num">Act 5</span><b>Side effects</b>Dead listings, COVID, seasons, ratings</a></li>
     </ol>
     <p class="byline reveal">Shania Ooi · Ong Yao Sheng</p>
   </section>
@@ -133,17 +137,83 @@
     <div id="c10" class="figure"></div>
     <p class="key reveal"><i class="sw s1"></i>Under 3 months (banned for homes) <i class="sw s2"></i>3 months + (legal for homes)</p>
     <p class="caption reveal">Singapore bans home rentals under 3 months. By 2026, <strong>3 months + grew from 9% to 49%</strong> of listings, and the 1–4 week and 1–3 month bands all but emptied. About 80% of the under-a-week listings are hotels, hostels or serviced apartments, which the rule doesn't cover.</p>
+    <a class="next reveal" href="#s-sg-who">If short stays are banned for homes, who still offers them?</a>
+  </section>
+
+  <section id="s-sg-who" data-act="3">
+    <header class="reveal"><span class="act">Act 3 · Singapore</span><h2>Who still rents short stays in Singapore? <span class="method">(treemap · drill-down)</span></h2></header>
+    <div id="c11" class="figure"></div>
+    <p class="key reveal"><i class="sw sq s1"></i>Hotels &amp; hostels <i class="sw sq light"></i>Serviced apartments <i class="sw sq s2"></i>Homes (flat, condo or house)</p>
+    <p class="caption reveal">Under-a-week stays are <strong>86% hotels, hostels and serviced apartments</strong>, which are licensed separately; listings of 3 months or more are 82% homes. Click a block to see its property types.</p>
+    <a class="next reveal" href="#s-rulebook">New York and Singapore leave clear marks. Does every city's law leave its own fingerprint?</a>
+  </section>
+
+  <section id="s-rulebook" data-act="4">
+    <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Does each city's law leave its own fingerprint? <span class="method">(heatmap)</span></h2></header>
+    <div id="c16" class="figure"></div>
+    <p class="caption reveal">Each minimum-stay city piles into <strong>the band where its law sets the minimum</strong> (outlined): New York at 30 nights, Hong Kong at 28–29, Barcelona at 31–32, Singapore at 90–99, Istanbul at 100+. Open and licence cities stay at 1–6 nights. Listings with no minimum stay are left out.</p>
+    <a class="next reveal" href="#s-aligned">If hosts follow the law, do they stop exactly at the line?</a>
+  </section>
+
+  <section id="s-aligned" data-act="4">
+    <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Do hosts stop exactly at the legal line? <span class="method">(histograms · small multiples)</span></h2></header>
+    <div id="c17" class="figure"></div>
+    <p class="key reveal"><i class="sw sq s1"></i>Below the legal minimum <i class="sw sq s2"></i>At or above it · one shared scale</p>
+    <p class="caption reveal">Shifted so 0 is each city's legal minimum, the spikes line up <strong>right at the line, with almost nothing just below it</strong>. Barcelona's hosts split between 31 and 32 nights.</p>
+    <a class="next reveal" href="#s-parallel">The rules sort the cities. Which of the four scores actually split the groups?</a>
+  </section>
+
+  <section id="s-parallel" data-act="4">
+    <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Why did the cities fall into three groups? <span class="method">(parallel coordinates · brushing)</span></h2></header>
+    <div id="c18" class="figure"></div>
+    <p class="key reveal"><i class="sw s1"></i>Open <i class="sw s2"></i>Minimum stay <i class="sw s3"></i>Licence required</p>
+    <p class="caption reveal">The licence share separates the licence cities, and <strong>minimum-stay cities have the fewest active listings</strong>. The share of big hosts is similar everywhere, so it is not what splits them.</p>
+    <a class="next reveal" href="#s-vocab">Back in New York, the survivors went monthly. What do those listings say about themselves?</a>
+  </section>
+
+  <section id="s-vocab" data-act="4">
+    <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Do the listings read like homes or like rentals? <span class="method">(keyword text visualisation · back-to-back bar chart)</span></h2></header>
+    <div id="c19" class="figure"></div>
+    <p class="caption reveal">Share of New York listing descriptions using each word. <strong>30+ night listings read like furnished monthly rentals</strong> ("furnished" 15% vs 3%, "Blueground" 2.5% vs 0%); short stays read like hotels ("hotel" 18% vs 3%).</p>
+    <a class="next reveal" href="#s-ghost">The rules change who lists. What else do they leave behind?</a>
+  </section>
+
+  <section id="s-ghost" data-act="5">
+    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Do strict rules leave dead listings? <span class="method">(100% stacked bar chart)</span></h2></header>
+    <div id="c12" class="figure"></div>
+    <p class="caption reveal">Only <strong>28% of Singapore's listings</strong> had a review in the last year, against 83% in Tokyo. Many listings in strict cities stay online without guests.</p>
+    <a class="next reveal" href="#s-covid">Before the laws bit, COVID emptied every market. Who did it hit hardest?</a>
+  </section>
+
+  <section id="s-covid" data-act="5">
+    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Who did COVID hit hardest? <span class="method">(horizon graph)</span></h2></header>
+    <div id="c13" class="figure"></div>
+    <p class="key reveal"><i class="sw sq s2"></i>Below the 2019 level <i class="sw sq s1"></i>Above it · darker = further away · right column = lowest month in 2020</p>
+    <p class="caption reveal">Monthly reviews as a share of each city's 2019 average. <strong>Amsterdam and Rome fell to 1%</strong> in 2020; Singapore, Sydney, Tokyo and Hong Kong held up best (18–20%). Reviews only cover listings still online today, so earlier years are undercounted.</p>
+    <a class="next reveal" href="#s-seasons">Once travel came back, when do guests come?</a>
+  </section>
+
+  <section id="s-seasons" data-act="5">
+    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>When is each city busiest? <span class="method">(radial time · Nightingale rose charts)</span></h2></header>
+    <div id="c14" class="figure"></div>
+    <p class="caption reveal">Each wedge is a month's reviews (2023–25) against the city's average month. <strong>Europe and New York fill up in June–August; Cape Town flips to December–February</strong>; Singapore has the flattest year, every month within 15% of average.</p>
+    <a class="next reveal" href="#s-ratings">Last question: with all these rules, can guests trust the ratings?</a>
+  </section>
+
+  <section id="s-ratings" data-act="5">
+    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Can you trust the stars? <span class="method">(violin plots)</span></h2></header>
+    <div id="c15" class="figure"></div>
+    <p class="caption reveal">Ratings of listings with 3+ reviews. <strong>Every city's median sits between 4.67 and 4.90 stars</strong>, and few listings fall below 4: the stars barely separate good stays from bad.</p>
     <a class="next reveal" href="#s-end">So what did we learn?</a>
   </section>
 
-  <section id="s-end" class="text-scene" data-act="4">
-    <p class="eyebrow reveal">What we learned</p>
-    <h2 class="reveal">Three things the data shows</h2>
-    <ol class="cards takeaways reveal">
-      <li><span class="big">30 nights</span><b>Rules leave fingerprints</b>78% of New York listings sit at exactly the legal minimum; Singapore's 30–89 night band is empty.</li>
-      <li><span class="big">15%</span><b>Strict rules shrink markets</b>of New York's 2019 listings are still listed; Singapore fell from 7,907 listings to 3,208.</li>
-      <li><span class="big">0.22 → 0.43</span><b>Ordinary hosts didn't come back</b>New York's Gini rose: fewer hosts now hold more of the market.</li>
-    </ol>
+  <section id="s-end" data-act="6">
+    <header class="reveal"><span class="act">What we learned</span><h2>Three things the data shows <span class="method">(dashboard)</span></h2></header>
+    <div class="dash reveal">
+      <div class="dash-card"><span class="big">79%</span><b>Rules leave fingerprints</b><span>of New York listings sit right at the legal minimum (30–32 nights); every minimum-stay city peaks at its line</span><div id="d1"></div></div>
+      <div class="dash-card"><span class="big">15%</span><b>Strict rules shrink markets</b><span>of New York's July 2019 listings are still listed in 2026</span><div id="d2"></div></div>
+      <div class="dash-card"><span class="big">0.22 → 0.43</span><b>Ordinary hosts didn't come back</b><span>New York's Gini: fewer hosts now hold more of the market</span><div id="d3"></div></div>
+    </div>
     <p class="byline reveal">Data: Inside Airbnb (Sept 2026) and archived Inside Airbnb snapshots on Kaggle (NYC 2019, 2023, 2024; Singapore 2019). Built with Python and D3.<br>
       Photos (CC BY-SA 4.0, Wikimedia Commons): Amsterdam canal houses by Basile Morin; Manhattan skyline by Jakub Hałun; Marina Bay by Dietmar Rabich.</p>
   </section>

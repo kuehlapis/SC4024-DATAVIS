@@ -183,8 +183,8 @@ These shape *how* the charts are presented; the charts above work without them.
 ---
 
 ## 8. Next steps
-1. `prep/clean.py`: combine the data, run the §4b methods (pandas + scikit-learn), re-check every ✅ number. ✅ Done for charts 1–10 (writes `app/data/`); app in `app/` (D3, no build step).
-2. Build the charts in story order; add techniques per §4.
+1. `prep/clean.py`: combine the data, run the §4b methods (pandas + scikit-learn), re-check every ✅ number. ✅ Done for charts 1–20 (writes `app/data/`); app in `app/` (D3, no build step).
+2. Build the charts in story order; add techniques per §4. ✅ All 20 built, in five acts (rules, New York, Singapore, rulebook, side effects) plus a closing dashboard. Chart 19 is back-to-back bars (Ch 5-1 + Ch 15), not diverging bars, which are not in the course notes. Legal minimums used in chart 17 (NYC 30, Singapore 90, Istanbul 100, Hong Kong 28, Barcelona 32) still need checking before narrating.
 3. Timed script (2–3 sentences per scene) + one rehearsal.
 4. Record (own voices), edit with music, dry run ≤ 6:00.
 5. Write the report around §3–§5, including the one-sentence data-selection note (§2).

@@ -1,4 +1,5 @@
-"""Turn the raw downloads into the small JSON files the app reads (charts 1-10)."""
+"""Turn the raw downloads into the small JSON files the app reads (charts 1-20)."""
+import re
 import json
 import shutil
 from pathlib import Path
@@ -146,6 +147,119 @@ def singapore(sg26: pd.DataFrame) -> None:
     write("sg_snapshots.json", out)
 
 
+# Chart 16 columns: each legal threshold gets its own band
+BANDS = [(1, 1, "1"), (2, 6, "2–6"), (7, 27, "7–27"), (28, 29, "28–29"), (30, 30, "30"), (31, 32, "31–32"),
+         (33, 89, "33–89"), (90, 99, "90–99"), (100, 364, "100–364"), (365, 10**6, "365+")]
+# Chart 17: the first stay length each minimum-stay law allows (nights). NYC Local Law 18: 30; Singapore: 3 months;
+# Istanbul (Turkey's 2024 short-term rental law): 100 days; Hong Kong (hotel and guesthouse licensing): 28 days;
+# Barcelona (Catalan tourist-use limit of 31 days): 32. shortcut: from public summaries of each law, check before narrating.
+LAWS = {"new-york-city": 30, "singapore": 90, "istanbul": 100, "hong-kong": 28, "barcelona": 32}
+
+
+def kind(property_type: str) -> str:
+    p = str(property_type).lower()
+    if "serviced apartment" in p:
+        return "Serviced apartment"
+    if re.search(r"hotel|hostel|aparthotel|resort|guesthouse|bed and breakfast", p):
+        return "Hotel, hostel or guesthouse"
+    return "Home (flat, condo or house)"
+
+
+def stay(m: float) -> str:
+    return "Under a week" if m < 7 else "1 week – 3 months" if m < 90 else "3 months +"
+
+
+def treemap(sg26: pd.DataFrame) -> None:
+    """Chart 11: Singapore's 2026 listings by stay band, then kind of place, then property type."""
+    d = sg26.dropna(subset=["minimum_nights"]).assign(stay=lambda x: x.minimum_nights.map(stay), kind=lambda x: x.property_type.map(kind))
+    tree = {"name": "Singapore", "children": [
+        {"name": s, "children": [
+            {"name": k, "children": [{"name": p, "value": int(n)} for p, n in g2.property_type.value_counts().items()]}
+            for k, g2 in g.groupby("kind")]}
+        for s, g in d.groupby("stay")]}
+    for s, g in d.groupby("stay"):
+        print(f"  {s}: {len(g)} listings, " + ", ".join(f"{k} {v:.0%}" for k, v in g.kind.value_counts(normalize=True).items()))
+    write("sg_treemap.json", tree)
+
+
+def activity(data: dict[str, pd.DataFrame]) -> None:
+    """Chart 12: share of each city's listings that are active, dormant or never reviewed."""
+    out = [{"city": NAMES[c], "active": pct(d.number_of_reviews_ltm > 0),
+            "dormant": pct((d.number_of_reviews > 0) & (d.number_of_reviews_ltm == 0)), "never": pct(d.number_of_reviews == 0)}
+           for c, d in data.items()]
+    for r in sorted(out, key=lambda r: r["active"])[:3]:
+        print(f"  {r['city']}: {r['active']}% active, {r['dormant']}% dormant, {r['never']}% never reviewed")
+    write("activity.json", sorted(out, key=lambda r: r["active"]))
+
+
+def reviews() -> None:
+    """Charts 13-14: monthly review counts per city (a proxy for stays), indexed to 2019, and their seasonal shape."""
+    monthly, seasons = {}, {}
+    months = pd.period_range("2019-01", "2026-08", freq="M")
+    for c in NAMES:
+        (f,) = (RAW / "insideairbnb" / c).glob("*/reviews.csv")
+        n = pd.to_datetime(pd.read_csv(f, usecols=["date"]).date).dt.to_period("M").value_counts()
+        base = n.reindex(pd.period_range("2019-01", "2019-12", freq="M"), fill_value=0).mean()
+        monthly[NAMES[c]] = (n.reindex(months, fill_value=0) / base * 100).round(1).tolist()
+        full = n[(n.index >= pd.Period("2023-01", "M")) & (n.index <= pd.Period("2025-12", "M"))]  # three full post-COVID years
+        by_month = full.groupby(full.index.month).sum()
+        seasons[NAMES[c]] = (by_month / by_month.mean()).round(3).reindex(range(1, 13), fill_value=0).tolist()
+        print(f"  {NAMES[c]}: 2020 low {min(monthly[NAMES[c]][12:24]):.0f}% of 2019, busiest month {by_month.idxmax()}")
+    write("reviews.json", {"months": [str(m) for m in months], "index": monthly, "seasons": seasons})
+
+
+def ratings(data: dict[str, pd.DataFrame]) -> None:
+    """Chart 15: distribution of guest ratings per city (listings with 3+ reviews)."""
+    edges = np.round(np.arange(3.0, 5.0001, 0.05), 2)
+    out = []
+    for c, d in data.items():
+        r = d.loc[d.number_of_reviews >= 3, "review_scores_rating"].dropna()
+        h, _ = np.histogram(r.clip(3, 5), bins=np.append(edges, 5.05) - 0.025)
+        h = np.convolve(h, [1, 2, 3, 2, 1], "same")  # light smoothing for the violin outline
+        out.append({"city": NAMES[c], "n": len(r), "median": round(float(r.median()), 2), "below4": pct(r < 4),
+                    "density": np.round(h / h.max(), 3).tolist()})
+    out.sort(key=lambda x: x["median"])
+    print(f"  medians {out[0]['median']} ({out[0]['city']}) to {out[-1]['median']} ({out[-1]['city']})")
+    write("ratings.json", {"edges": edges.tolist(), "cities": out})
+
+
+def rulebook(data: dict[str, pd.DataFrame], groups: dict[str, str]) -> None:
+    """Chart 16: % of each city's listings in each minimum-stay band; chart 17: histograms aligned at the legal minimum."""
+    rows = []
+    for c, d in data.items():
+        m = d.minimum_nights.dropna()
+        rows.append({"city": NAMES[c], "group": groups[c], "bands": [pct((m >= a) & (m <= b)) for a, b, _ in BANDS]})
+    aligned = []
+    for c, law in LAWS.items():
+        m = data[c].minimum_nights.dropna()
+        offsets = list(range(-12, 13))
+        aligned.append({"city": NAMES[c], "law": law, "offsets": offsets, "share": [pct(m == law + k) for k in offsets],
+                        "at_law": pct((m >= law) & (m <= law + 2)), "below": pct((m >= law - 12) & (m < law))})
+        print(f"  {NAMES[c]}: {aligned[-1]['at_law']}% at {law}-{law + 2} nights, {aligned[-1]['below']}% in the 12 nights below")
+    write("rulebook.json", {"bands": [b for *_, b in BANDS], "cities": rows, "aligned": aligned})
+
+
+STOP = set("the and for with you your are this our from has have all its can will not but very also just one two into was were more".split())
+
+
+def vocab(d: pd.DataFrame) -> None:
+    """Chart 19: words over-represented in NYC descriptions of 30+ night listings vs shorter stays (share of listings using each word)."""
+    words = d.description.fillna("").str.lower().str.replace(r"<[^>]+>", " ", regex=True).str.findall(r"[a-z]{3,}").map(set)
+    long = d.minimum_nights >= 30
+
+    def share(mask):
+        return pd.Series([w for ws in words[mask] for w in ws]).value_counts() / mask.sum() * 100
+
+    t = pd.DataFrame({"long": share(long), "short": share(~long)}).fillna(0)
+    t = t[~t.index.isin(STOP) & ((t.long >= 2) | (t.short >= 2))]
+    t["diff"] = t.long - t.short
+    t["ratio"] = (t.long + 0.5) / (t.short + 0.5)
+    print("  30+ nights:", ", ".join(f"{w} {r.long:.1f}/{r.short:.1f}" for w, r in t[t.ratio > 3].sort_values("diff", ascending=False).head(15).iterrows()))
+    print("  short:", ", ".join(f"{w} {r.long:.1f}/{r.short:.1f}" for w, r in t[t.ratio < 1 / 3].sort_values("diff").head(15).iterrows()))
+    write("vocab.json", {"n_long": int(long.sum()), "n_short": int((~long).sum()),
+                         "words": t.round(1).drop(columns=["diff", "ratio"]).reset_index(names="word").to_dict("records")})
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     print("cities")
@@ -162,3 +276,16 @@ if __name__ == "__main__":
     singapore(data["singapore"])
     (nyc_geo,) = (RAW / "insideairbnb" / "new-york-city").glob("*/neighbourhoods.geojson")
     shutil.copy(nyc_geo, OUT / "nyc_neighbourhoods.geojson")
+    print("Singapore treemap")
+    treemap(data["singapore"])
+    print("Activity")
+    activity(data)
+    print("Ratings")
+    ratings(data)
+    groups = {r["slug"]: r["group"] for r in json.loads((OUT / "cities.json").read_text())["cities"]}
+    print("Rulebook")
+    rulebook(data, groups)
+    print("Vocabulary")
+    vocab(data["new-york-city"])
+    print("Reviews")
+    reviews()

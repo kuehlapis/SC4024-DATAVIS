@@ -21,7 +21,16 @@ Cities regulate Airbnb in different ways: licences, minimum stays, registration.
 | 8–9 | Survival point distribution map + 100% stacked bars per snapshot (Ch 11, 6-1, 5-2) | What happened to 2019 listings? Only 15% survive; 92% of survivors now need 30+ nights |
 | 3 | Lorenz curves (distribution) | Did ordinary hosts come back? No: Gini 0.22 → 0.43; top 1% of hosts 10% → 24% of listings |
 | 10 | Slope chart of stay bands (Ch 3 Fry's slope chart; Ch 9 slopegraph) | What does a 3-month rule do? 3 months + grows 9% → 49%; 30–89 nights 6.8% → 0.5% |
-| 11–20 | *[Shania: one row per chart]* | |
+| 11 | Squarified treemap with drill-down (Ch 12, 8.2) | Who still rents short stays in Singapore? Under a week: 86% hotels, hostels and serviced apartments |
+| 16 | Heatmap, cities × minimum-stay band (Ch 5-3) | Does each law leave a fingerprint? Every minimum-stay city peaks in its legal band (NYC 30 nights: 78%) |
+| 17 | Histograms aligned at the legal minimum, small multiples (Ch 5-4, 10) | Do hosts stop at the line? Spikes at 0, almost nothing just below (NYC 79% at 30–32) |
+| 18 | Parallel coordinates with brushing (Ch 10, 8.2) | Why three groups? Licence share and activity split them; big-host share does not |
+| 19 | Keyword text visualisation as back-to-back bars (Ch 15, 5-1) | Homes or rentals? 30+ nights: "furnished" 15% vs 3%; short stays: "hotel" 18% vs 3% |
+| 12 | 100% stacked bars (Ch 5-2) | Dead listings? Only 28% of Singapore's listings reviewed in the last year vs 83% in Tokyo |
+| 13 | Horizon graph (Ch 9) | Who did COVID hit hardest? Amsterdam and Rome fell to 1% of 2019; Singapore held 20% |
+| 14 | Nightingale rose charts, small multiples (Ch 9, 10) | When is each city busiest? North peaks Jun–Aug, Cape Town Dec–Feb, Singapore flat |
+| 15 | Violin plots (Ch 5-4) | Can you trust the stars? Every median 4.67–4.90 |
+| 20 | Dashboard (Ch 14, Few) | Three takeaways, each a key number and a mini chart |
 
 **Perception choices:** area (not radius) for circle size; position on a common scale for every exact value; one colour-blind-checked categorical palette (blue, orange, aqua), validated in light and dark mode; one highlight per scene, with other series in grey; direct labels instead of legends where possible; no 3D for values.
 
@@ -32,7 +41,8 @@ Cities regulate Airbnb in different ways: licences, minimum stays, registration.
 4. **Listings tracked for 7 years.** Four snapshots are stitched by listing ID to show which 2019 listings survived and how they changed.
 5. **A counter-intuitive climax.** The law did not bring back ordinary hosts: the market became more concentrated.
 6. **Honest by design.** The survivors' glow is kept faint so 15% does not look bigger; the incomplete file is flagged; the loose cluster fit is stated.
-7. *[Shania: novelty of charts 11–20, e.g. "aligned at the law" histograms, the Rulebook heatmap, the "Two vocabularies" text chart]*
+7. **Aligned at the law.** Five cities' histograms shifted so 0 = each legal minimum: the spikes line up at the line.
+8. **Two kinds of evidence.** Listing descriptions agree with the numbers: 30+ night listings read like furnished monthly rentals.
 
 ## 5. Techniques and tools
 - **Animation:** staged transitions (Heer & Robertson): bubbles move, then get labels, then colour; histograms morph with a ghost outline of the previous snapshot; Lorenz curves bend from one snapshot to the next.
