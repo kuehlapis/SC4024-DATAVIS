@@ -56,11 +56,6 @@
 
   <section id="s-world" data-act="1">
     <header class="reveal"><span class="act">Act 1 · The rules</span><h2>How big is each city's Airbnb market, and what rules does it live under? <span class="method">(symbol map)</span></h2></header>
-    <div class="controls reveal" id="encode" role="group" aria-label="Colour by">
-      <span>Colour by</span>
-      <button data-mode="group" aria-pressed="true">Rules</button>
-      <button data-mode="size" aria-pressed="false">Listings</button>
-    </div>
     <div id="c1" class="figure"></div>
     <p class="caption reveal">From London (<strong>92k listings</strong>) and Paris (77k) down to Singapore (<strong>3k</strong>). Colour shows three groups of cities, found in the next scene.</p>
     <a class="next reveal" href="#s-rules">Big markets and small ones. But do the rules actually show up in the listings?</a>
@@ -81,36 +76,20 @@
   </section>
 
   <section id="s-law" data-act="2">
-    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Did New York's law change the market? <span class="method">(linked multiple views)</span></h2></header>
+    <header class="reveal"><span class="act">Act 2 · New York</span><h2>Did New York's law change the market? <span class="method">(map: timeline and survival)</span></h2></header>
     <div class="controls reveal">
       <button id="play" class="primary">▶ Play 2019 → 2026</button>
       <div class="slider">
         <input id="slider" type="range" min="0" step="1" value="0" aria-label="Snapshot">
         <div id="slider-labels"></div>
       </div>
+      <button id="toggle-survival" class="secondary">Show survival (85% faded, 15% glow)</button>
       <span id="nyc-count" class="count"></span>
     </div>
-    <div class="linked">
-      <div>
-        <div id="c5" class="figure"></div>
-        <p class="key"><span class="method">(point distribution map)</span> <i class="sw s1"></i>Under 30 nights <i class="sw s2"></i>30+ nights</p>
-      </div>
-      <div>
-        <h3>Minimum nights <span class="method">(histogram)</span> <span>outline = previous snapshot</span></h3>
-        <div id="c6" class="figure"></div>
-        <h3>Share at 30+ nights, by borough <span class="method">(line chart)</span> <span>band = current snapshot</span></h3>
-        <div id="c7" class="figure"></div>
-      </div>
-    </div>
+    <div id="c5" class="figure"></div>
+    <p class="key reveal"><i class="sw s1"></i>Under 30 nights <i class="sw s2"></i>30+ nights · <i class="sw s2"></i>Still listed in 2026 <i class="sw neutral"></i>Gone</p>
     <p class="caption reveal">Listings vanish and the rest move to 30+ nights: <strong>9% (2019) → 47% (Mar 2023) → 81% (Sept 2026)</strong>. About half had moved before enforcement, Manhattan first.</p>
-    <a class="next reveal" href="#s-survival-map">The map thinned out. So which listings disappeared, and which stayed?</a>
-  </section>
-
-  <section id="s-survival-map" data-act="2">
-    <header class="reveal"><span class="act">Act 2 · New York</span><h2>What happened to the 2019 listings? <span class="method">(point distribution map · highlight)</span></h2></header>
-    <div id="c8" class="figure"></div>
-    <p class="key reveal"><i class="sw s2"></i>Still listed in 2026 <i class="sw neutral"></i>Gone</p>
-    <a class="next reveal" href="#s-survival">Only 15% are left. How fast did the rest go?</a>
+    <a class="next reveal" href="#s-survival">Only 15% of the 2019 listings survive. How fast did the rest go?</a>
   </section>
 
   <section id="s-survival" data-act="2">
@@ -149,26 +128,11 @@
   </section>
 
   <section id="s-rulebook" data-act="4">
-    <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Does each city's law leave its own fingerprint? <span class="method">(heatmap)</span></h2></header>
-    <div id="c16" class="figure"></div>
-    <p class="caption reveal">Each minimum-stay city piles into <strong>the band where its law sets the minimum</strong> (outlined): New York at 30 nights, Hong Kong at 28–29, Barcelona at 31–32, Singapore at 90–99, Istanbul at 100+. Open and licence cities stay at 1–6 nights. Listings with no minimum stay are left out.</p>
-    <a class="next reveal" href="#s-aligned">If hosts follow the law, do they stop exactly at the line?</a>
-  </section>
-
-  <section id="s-aligned" data-act="4">
     <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Do hosts stop exactly at the legal line? <span class="method">(histograms · small multiples)</span></h2></header>
     <div id="c17" class="figure"></div>
     <p class="key reveal"><i class="sw sq s1"></i>Below the legal minimum <i class="sw sq s2"></i>At or above it · one shared scale</p>
     <p class="caption reveal">Shifted so 0 is each city's legal minimum, the spikes line up <strong>right at the line, with almost nothing just below it</strong>. Barcelona's hosts split between 31 and 32 nights.</p>
-    <a class="next reveal" href="#s-parallel">The rules sort the cities. Which of the four scores actually split the groups?</a>
-  </section>
-
-  <section id="s-parallel" data-act="4">
-    <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Why did the cities fall into three groups? <span class="method">(parallel coordinates · brushing)</span></h2></header>
-    <div id="c18" class="figure"></div>
-    <p class="key reveal"><i class="sw s1"></i>Open <i class="sw s2"></i>Minimum stay <i class="sw s3"></i>Licence required</p>
-    <p class="caption reveal">The licence share separates the licence cities, and <strong>minimum-stay cities have the fewest active listings</strong>. The share of big hosts is similar everywhere, so it is not what splits them.</p>
-    <a class="next reveal" href="#s-vocab">Back in New York, the survivors went monthly. What do those listings say about themselves?</a>
+    <a class="next reveal" href="#s-vocab">The rules sort the cities. Back in New York, what do the survivors say about themselves?</a>
   </section>
 
   <section id="s-vocab" data-act="4">
@@ -182,28 +146,22 @@
     <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Do strict rules leave dead listings? <span class="method">(100% stacked bar chart)</span></h2></header>
     <div id="c12" class="figure"></div>
     <p class="caption reveal">Only <strong>28% of Singapore's listings</strong> had a review in the last year, against 83% in Tokyo. Many listings in strict cities stay online without guests.</p>
+    <a class="next reveal" href="#s-ghostmeta">Strict rules already left dead listings. Does the strictness of the rule predict how many?</a>
+  </section>>
+
+  <section id="s-ghostmeta" data-act="5">
+    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Side-effect drivers: ghost ratio by city and rule strength <span class="method">(derived scatter · sorted bars)</span></h2></header>
+    <div id="c-ghost" class="figure"></div>
+    <p class="caption reveal">Derived “ghost ratio” (100 − active share) rises with the strictness of a city’s minimum-stay rule; open cities cluster at the bottom-left.</p>
+    <div id="c-scatter" class="figure"></div>
+    <p class="caption reveal">Each bubble is a city: farther right = rule is stronger (high min30 share); higher = more dead listings; bigger = larger market; colour = regulation cluster. So strong-rule cities sit top-right.</p>
     <a class="next reveal" href="#s-covid">Before the laws bit, COVID emptied every market. Who did it hit hardest?</a>
   </section>
-
   <section id="s-covid" data-act="5">
     <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Who did COVID hit hardest? <span class="method">(horizon graph)</span></h2></header>
     <div id="c13" class="figure"></div>
     <p class="key reveal"><i class="sw sq s2"></i>Below the 2019 level <i class="sw sq s1"></i>Above it · darker = further away · right column = lowest month in 2020</p>
     <p class="caption reveal">Monthly reviews as a share of each city's 2019 average. <strong>Amsterdam and Rome fell to 1%</strong> in 2020; Singapore, Sydney, Tokyo and Hong Kong held up best (18–20%). Reviews only cover listings still online today, so earlier years are undercounted.</p>
-    <a class="next reveal" href="#s-seasons">Once travel came back, when do guests come?</a>
-  </section>
-
-  <section id="s-seasons" data-act="5">
-    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>When is each city busiest? <span class="method">(radial time · Nightingale rose charts)</span></h2></header>
-    <div id="c14" class="figure"></div>
-    <p class="caption reveal">Each wedge is a month's reviews (2023–25) against the city's average month. <strong>Europe and New York fill up in June–August; Cape Town flips to December–February</strong>; Singapore has the flattest year, every month within 15% of average.</p>
-    <a class="next reveal" href="#s-ratings">Last question: with all these rules, can guests trust the ratings?</a>
-  </section>
-
-  <section id="s-ratings" data-act="5">
-    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Can you trust the stars? <span class="method">(violin plots)</span></h2></header>
-    <div id="c15" class="figure"></div>
-    <p class="caption reveal">Ratings of listings with 3+ reviews. <strong>Every city's median sits between 4.67 and 4.90 stars</strong>, and few listings fall below 4: the stars barely separate good stays from bad.</p>
     <a class="next reveal" href="#s-end">So what did we learn?</a>
   </section>
 

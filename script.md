@@ -1,82 +1,80 @@
-# House Rules: video script (target 5:05, limit 6:00)
-Group 56 · Yao Sheng: title + charts 1–10 (0:00–2:30) · Shania: charts 11–20 (2:30–5:05)
+# House Rules — SC4024 Data Visualisation — Video script (~5:05)
 
-**Timing:** about 470 spoken words, 3:35 at a calm 130 words a minute. Scene changes and the moments where you let an animation play add about 1:30, so the video lands around **5:05**, leaving about 55 s spare. If a rehearsal runs over, cut the lines marked *(cut if long)* first (saves about 10 s), then shorten pauses.
-
-**Before recording:** open http://localhost:8765 at 1280×720, press F11 for full screen, and scroll through once so every chart has loaded. ↓ / ↑ move between scenes, 1–5 jump to an act, **Space** runs a scene's main action. Start talking as soon as the animation starts; don't wait for it to finish. Refreshing keeps you on the same scene, which helps with retakes.
-
----
+**Group 56** (Yao Sheng narrates the title plus charts 1–15 starting at 0:00; Shania narrates 10–16 from 3:30). Target spoken pace: 130 wpm, ~460–490 words with an additional 15% for animations.
 
 ## Yao Sheng
 
-### Title (0:00–0:12)
-> Hi, we're Group 56. I'm Ong Yao Sheng…
+### 1 · Title
 
-*Shania:* > …and I'm Shania Ooi.
+We are Group 56. I am Ong Yao Sheng. Shania: and I am Shania Ooi. This is **House Rules**. Our question is simple: when cities set rules for Airbnb, does the market actually change?
 
-> This is **House Rules**: do the rules cities set for Airbnb actually change the market?
+### Chart 1 · World map (0:12–0:27)
 
-### 1 · World map (0:12–0:27)
 *On screen:* let the circles grow.
-> Sixteen cities from Inside Airbnb. Circle area is listings: London has 92,000, Singapore 3,000. Colour shows each city's type of rule.
+This map shows sixteen cities from Inside Airbnb. Each circle is sized by its number of listings, and the colour shows the type of rule the city enforces. London has roughly 92,000 listings, while Singapore has about three thousand. Big markets and small ones, but what matters now is whether the colours we just saw come from the rules, or just from city size.
 
-### 2 · Clusters (0:27–0:47)
+### Chart 2 · Clusters (0:27–0:47)
+
 *On screen:* let the dots move, then colour.
-> Those colours come from the data. K-means grouped the cities by their listings alone, and the groups match the real laws: licence, minimum-stay and open cities. It's a pattern, not proof. For proof we need a before and after: New York.
+These colours come straight from the data. K-means grouped the cities by its own four scores. Three clean clusters emerged: open markets, minimum-stay regimes, and licence-required ones. That is a pattern close to the real rulebooks, which means the first answer is: cities do group along clear lines of regulation. The rules leave a fingerprint, but one snapshot can't show cause: for that we need a city before and after a law. so lets look at New York.
 
-### 4 · New York density (0:47–0:59)
-> Most of New York's 30,000 listings are in Manhattan and Brooklyn. In 2023 its law began requiring 30-night minimums for most rentals.
+### Chart 4 · New York density (0:47–0:59)
 
-### 5–7 · The law (0:59–1:24)
-*On screen:* press **Space** to play.
-> One slider drives three linked views. Listings needing 30+ nights went from 9% in 2019 to 81% in 2026, and the histogram collapses into one spike at exactly 30 nights. Half the shift came before enforcement, Manhattan first.
+Most of New York's 30 thousand listings sit in Manhattan and Brooklyn. We use this as our baseline "before the law" map, even though the law was already in force. In 2022 New York passed Local Law 18. Watch what happened.
 
-### 8 · Survival map (1:24–1:34)
-> Matching listing IDs, only 15% of the 2019 listings still exist.
+### Chart 5 · The law (0:59–1:24)
 
-### 9 · Survival bars (1:34–1:50)
-> Two-thirds were gone by 2023, partly COVID. And the survivors are almost all orange: they stayed by becoming monthly rentals.
+*On screen:* press Space.
+One slider drives three linked views. Listings needing at least 30 nights rose from 9% in 2019 to 47 percent by March 2023 and 81 percent by 2026. Half that shift had already happened before enforcement, and Manhattan moved first. Now there is a sharp wall at exactly 30 nights: compliance is concentrated, not spread. Only 15% of the 2019 listings survive. So How fast did the rest disappear — and who stayed?
 
-### 3 · Lorenz curves (1:50–2:10)
-> Did ordinary hosts win? No. Every snapshot, the curve bends further from equality. The Gini rose from 0.22 to 0.43. *(cut if long)* The bottom half of hosts went from 38% of listings to 27%.
+### Chart 8/9 · Survival map & bars (1:24–1:50)
 
-### 10 · Singapore (2:10–2:30)
-> Singapore bans home rentals under three months. Listings needing three months or more jumped from 9% to 49%, and the bands in between emptied. Over to Shania.
+Of those listings, two-thirds disappeared before enforcement ever applied, with records matched by ID, and survivors mostly flipped: by 2026 just over 92% need 30 nights or more. With fewer listings, almost all turning to monthly rentals, who now runs the ones that are left — ordinary hosts or big operators?
 
----
+### Chart 3 · Lorenz curves (1:50–2:10)
+
+Did ordinary hosts win? No. The Lorenz curves show the market tilted toward fewer hosts with every snapshot; the Gini rose from 0.22 to 0.43, so the bottom half of hosts holds a smaller share of listings over time. Operators, not ordinary hosts, gained amid the collapse. That raises the next question: is New York an exception, or do stricter rules produce the same consolidation elsewhere?
+
+### Chart 10 · Singapore (2:10–2:30)
+
+Singapore bans home rentals under 3 months. On the slope chart the bands rearrange: 3-month-plus listings jumped from 9% to 49%, while one-to-four-week bands and 30-89-day notches emptied. The rule did not nudge the market, it truncated it. Over to Shania.
 
 ## Shania
 
-### 11 · Who's left in Singapore (2:30–2:45)
-*On screen:* click "Under a week", then click again.
-> So who still offers short stays? 86% are hotels, hostels and serviced apartments, which are licensed separately. Long stays are mostly homes.
+### Chart 11 · Who's left in Singapore (2:30–2:45)
 
-### 16 · Rulebook heatmap (2:45–3:05)
-> Does every law leave a fingerprint? The outlined cells are each city's legal minimum, and that's exactly where listings pile up: New York at 30 nights, Singapore at 90, Istanbul at 100.
+So who still offers short stays? Eighty-six percent of "under a week" listings are hotels and serviced apartments; ordinary homes moved long-stay. New York and Singapore leave clear marks. Does every city's law leave its own fingerprint?
 
-### 17 · Aligned at the law (3:05–3:18)
-> Line the cities up at their legal minimum, and the spikes sit right on the line, with almost nothing just below it.
+### Chart 17 · Aligned at the law (2:45–3:00)
 
-### 18 · Parallel coordinates (3:18–3:33)
-*On screen:* drag on the last axis from 0 to 45%.
-> Why three groups? Licence share splits off the licence cities, and minimum-stay cities have the fewest active listings. *(cut if long)* Big-host share doesn't split them.
+When we line each city up at its legal minimum, each histogram spike locks right on the line, with almost nothing just below it. Compliance is exact, and the same bar shape returns for every minimum-stay city.
 
-### 19 · Two vocabularies (3:33–3:48)
-> The listings' own words agree. Monthly listings say "furnished" and "Blueground", a monthly-rental firm. Short stays say "hotel" and "Broadway".
+*Next (bridge to two vocabularies).*
 
-### 12 · Dead listings (3:48–4:02)
-> Strict rules also leave ghosts: only 28% of Singapore's listings were reviewed last year, against 83% in Tokyo.
+### Chart 19 · Vocabularies (3:00–3:15)
 
-### 13 · COVID (4:02–4:16)
-> COVID hit every market. Orange is below 2019: Amsterdam and Rome fell to 1%, while Asian cities held up best.
+Back in New York, the survivors became monthly rentals. What do those listings say about themselves? The listings' own words agree with the numbers: survivors say "furnished" or name a rental firm, while short stays say "hotel" and "Broadway." One conclusion, supported by volumes and text.
 
-### 14 · Seasons (4:16–4:30)
-> Guests follow the seasons: Europe and New York peak in summer, Cape Town in December, and Singapore stays flat.
+*Next (bridge to side effects/COVID).* The rules change who lists. What else do they leave behind?
 
-### 15 · Ratings (4:30–4:42)
-> And the stars? Every city's median is between 4.67 and 4.90, so they barely tell stays apart.
+### Derived charts · Rule-to-ghost side effects (3:15–3:28)
 
-### 20 · Dashboard (4:42–5:05)
-> Three takeaways. Rules leave fingerprints: hosts stop exactly at the legal line. Strict rules shrink markets: only 15% of New York's 2019 listings remain. And they didn't bring back ordinary hosts. Thanks for watching.
+The side effects are measurable, not anecdotal. In the rule-strength scatter and ghost bars, tighter rules trace a straight "more dead listings" vector. Dead ratio drifts up with the strength of the minimum-stay requirement.
 
-*(Spare time to 6:00: about 55 s, for scene changes and retakes.)*
+*Next.* Before the laws bit, COVID emptied every market. Who did it hit hardest?
+
+### Chart 12 · Dead listings (3:28–3:40)
+
+Strict rules also leave ghosts. Last year only 28% of Singapore's listings received a review, against 83% in Tokyo. The listing board stands; the vacancies are silent.
+
+*Next.* So what did we learn?
+
+### Chart 13 · COVID (3:40–3:56)
+
+COVID hit every market, but damage was unequal. Amsterdam and Rome flatlined at one percent of their 2019 review levels while Singapore, Sydney, Tokyo and Hong Kong recovered 18–20%. After the shock, the rebound was not symmetric.
+
+### Dashboard · Takeaways (3:56–4:10)
+
+Three takeaways. First, rules leave fingerprints; hosts stop exactly at the legal line. Second, strict rules shrink markets, leaving only 15% of New York's 2019 listings. Third, those laws did not bring ordinary hosts back; operators took over. Thanks for watching.
+
+*(Spare time 4:10–6:00.)*

@@ -33,7 +33,7 @@ export function parallel(el, { cities }) {
   const order = [...cities].sort((a, b) => b.active - a.active);
   let prev = -Infinity;
   for (const d of order) { d.ly = Math.max(y(d.active) + 6, prev + 17); prev = d.ly; }
-  labels.attr("y", d => d.ly).text(d => d.city);
+  labels.attr("y", d => d.ly).style("font-size", "10px").style("fill", d => groupColour(d.group)).text(d => d.city);
 
   const update = () => {
     const keep = d => [...brushed].every(([k, [a, b]]) => d[k] >= a && d[k] <= b);

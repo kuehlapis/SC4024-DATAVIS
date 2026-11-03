@@ -49,6 +49,10 @@ export function survival(el, data) {
     return { ty: mid > 50 ? y(30) : y(mid + 34), cx: (prev.cx + d.cx) / 2, gone: Math.round(prev.alive - d.alive), years: ((d.t - prev.t) / (365.25 * 864e5)).toFixed(1), first: i === 0, law: LAWS[i] };
   });
   const gap = s.append("g").selectAll("g").data(gaps).join("g").attr("transform", d => `translate(${d.cx},${d.ty})`).attr("text-anchor", "middle");
+const last = bars.at(-1);
+const note = s.append("g");
+note.append("text").attr("class", "label").style("font-weight", 600).attr("text-anchor", "middle").attr("x", last.cx).attr("y", y(50)).text("92% of survivors");
+note.append("text").attr("class", "note").attr("text-anchor", "middle").attr("x", last.cx).attr("y", y(50) + 18).text("now need 30+ nights");
   gap.append("text").attr("class", "label").style("font-weight", 600).text(d => (d.first ? `${d.gone}% gone` : `${d.gone}% more gone`));
   gap.append("text").attr("class", "note").attr("y", 26).text(d => `in ${d.years} years`);
   gap.append("text").attr("class", "annotation").attr("y", 60).text(d => `${d.law[0]} · ${d.law[1]}`);

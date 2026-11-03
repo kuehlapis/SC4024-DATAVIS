@@ -49,8 +49,15 @@ export function heatmap(el, { bands, cities }) {
 }
 
 export function aligned(el, { aligned: rows }) {
-  const W = 1200, H = 430;
+  const W = 1200, H = 640;
   const s = svg(el, H, W);
+  const fullOffsets = rows[0].offsets;
+  const keep = fullOffsets.filter(o => Math.abs(o) <= 4);
+  rows.forEach(r => {
+    const idx = keep.map(o => fullOffsets.indexOf(o));
+    r.offsets = keep;
+    r.share = idx.map(i => r.share[i]);
+  });
   const offsets = rows[0].offsets;
   const x = d3.scaleBand(offsets, [260, 960]).padding(0.15);
   const rowH = (H - 80) / rows.length;
@@ -58,7 +65,7 @@ export function aligned(el, { aligned: rows }) {
   const zero = x(0) - (x.step() * x.padding()) / 2;
 
   s.append("g").attr("class", "axis").attr("transform", `translate(0,${H - 50})`)
-    .call(d3.axisBottom(x).tickValues([-12, -6, 0, 6, 12]).tickFormat(d => (d > 0 ? `+${d}` : d)).tickSizeOuter(0));
+    .call(d3.axisBottom(x).tickValues([-4, -2, 0, 2, 4]).tickFormat(d => (d > 0 ? `+${d}` : d)).tickSizeOuter(0));
   s.append("text").attr("class", "axis-title").attr("x", 610).attr("y", H - 6).attr("text-anchor", "middle").text("Nights from the legal minimum");
   s.append("line").attr("class", "law").attr("x1", zero).attr("x2", zero).attr("y1", 18).attr("y2", H - 50);
   s.append("text").attr("class", "annotation").attr("x", zero).attr("y", 18).attr("text-anchor", "middle").text("Legal minimum");
@@ -75,6 +82,6 @@ export function aligned(el, { aligned: rows }) {
 
   onEnter(el, () => {
     bars.interrupt().attr("y", y(0)).attr("height", 0)
-      .transition().delay(d => 200 + Math.abs(d.k) * 30).duration(600).attr("y", d => y(d.v)).attr("height", d => y(0) - y(d.v));
+      .transition().delay(d => 200 + Math.abs(d.k) * 30).duration(600).attr("y", d => y(d.v)).attr("height", d => d.v > 0.05 ? Math.max(2.5, y(0) - y(d.v)) : 0);
   });
 }

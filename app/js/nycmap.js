@@ -139,6 +139,5 @@ export function survivalMap(el, geo, pts2019, summary) {
   }
   d3.select(ctx.canvas).attr("role", "img")
     .attr("aria-label", `${fmtInt(summary.survivors)} of ${fmtInt(summary.cohort)} July 2019 listings are still listed (${summary.points.at(-1).alive}%)`);
-  onEnter(el, play);
   return { play };
 }

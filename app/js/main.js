@@ -8,6 +8,8 @@ import { histogram } from "./histogram.js";
 import { bands } from "./bands.js";
 import { treemap } from "./treemap.js";
 import { activity } from "./activity.js";
+import { ghostbar } from "./ghostbar.js";
+import { scatter } from "./scatter.js";
 import { horizon } from "./horizon.js";
 import { seasons } from "./seasons.js";
 import { violins } from "./violins.js";
@@ -64,17 +66,22 @@ density($("c4"), geo, points["2026-09"], snaps.at(-1).boroughs);
 
 // Charts 5-7: one slider drives the map, the histogram and the borough lines (linked views)
 const map = dotMap($("c5"), geo, points);
-const nycHist = histogram($("c6"), { w: 710, h: 165, top: 45, legal: 30, ticks: [1, 7, 14, 30, 45], rule: "Law: 30-night minimum →", yMax: d3.max(snaps, d => d3.max(d.hist)) * 1.15 });
-const lines = boroughs($("c7"), snaps);
+const survivalFade = survivalMap($("c5"), geo, points["2019-07"], survivalData);
+// toggle survival view
+const toggleBtn = $("toggle-survival");
+let survivalOn = false;
+toggleBtn?.addEventListener("click", () => {
+  survivalOn = !survivalOn;
+  if (survivalOn) survivalFade.play();
+  toggleBtn.textContent = survivalOn ? "Show timeline" : "Show survival (85% faded, 15% glow)";
+});
 const slider = $("slider");
 d3.select("#slider-labels").selectAll("span").data(snaps).join("span")
   .text(d => fmtMonth(parseMonth(d.date)) + (d.date === "2024-01" ? "*" : ""));
 function setSnapshot(i) {
   const d = snaps[i];
   slider.value = i;
-  map.show(d.date);
-  nycHist.update(d.hist, i ? snaps[i - 1].hist : null);
-  lines.show(d.date);
+  if (!survivalOn) map.show(d.date);
   $("nyc-count").textContent = `${fmtInt(d.n)} listings · ${Math.round(d.min30)}% require 30+ nights`;
 }
 slider.max = snaps.length - 1;
@@ -83,12 +90,12 @@ let playing = null;
 $("play").addEventListener("click", () => {
   clearInterval(playing);
   let i = 0;
+  survivalOn = false;
   setSnapshot(i);
   playing = setInterval(() => (++i < snaps.length ? setSnapshot(i) : clearInterval(playing)), 2400);
 });
 setSnapshot(0);
 
-const fade = survivalMap($("c8"), geo, points["2019-07"], survivalData);
 survival($("c9"), survivalData);
 lorenz($("c3"), lorenzData);
 
@@ -104,14 +111,12 @@ onEnter($("c10"), () => { clearTimeout(sgTimer); setSg(0); sgTimer = setTimeout(
 
 // Charts 11-20
 const whoLeft = treemap($("c11"), sgTree);
-heatmap($("c16"), rules);
 aligned($("c17"), rules);
-parallel($("c18"), cities);
 vocab($("c19"), words);
 activity($("c12"), active, cities.cities);
+ghostbar($("c-ghost"), active, cities.cities);
+scatter($("c-scatter"), { cities: cities.cities });
 horizon($("c13"), reviewData);
-seasons($("c14"), reviewData.seasons);
-violins($("c15"), ratingData);
 dashboard({ rulebook: rules, survival: survivalData, lorenz: lorenzData });
 
 // Keyboard for recording: ↑/↓ step scenes, 1–5 jump to an act, Space runs the current scene's main action

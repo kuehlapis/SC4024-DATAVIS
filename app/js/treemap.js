@@ -37,14 +37,14 @@ export function treemap(el, data) {
         `<br><i>${drilled ? "Click to go back" : "Click to see property types"}</i>`))
       .on("mouseleave", hideTip);
     cell.append("rect").attr("rx", 4).attr("width", d => d.x1 - d.x0).attr("height", d => d.y1 - d.y0).style("fill", d => kind(d)[1]);
-    const w = d => d.x1 - d.x0, h = d => d.y1 - d.y0, roomy = d => w(d) > 120 && h(d) > 60;
+    const w = d => d.x1 - d.x0, h = d => d.y1 - d.y0, roomy = d => w(d) > 90 && h(d) > 45;
     const name = d => (drilled ? d.data.name : kind(d)[0]);
     const pct = d => `${Math.round((d.value / root.value) * 100)}%`;
     // name + share where both fit; share alone in smaller blocks
     cell.filter(roomy).append("text").attr("class", "cell-label").attr("x", 10).attr("y", 26).style("fill", d => kind(d)[2])
       .text(d => { const max = Math.floor((w(d) - 16) / 10); return name(d).length > max ? name(d).slice(0, max - 1) + "…" : name(d); });
     cell.filter(roomy).append("text").attr("class", "cell-value").attr("x", 10).attr("y", 56).style("fill", d => kind(d)[2]).text(pct);
-    cell.filter(d => !roomy(d) && w(d) > 46 && h(d) > 30).append("text").attr("class", "cell-label").attr("x", 8).attr("y", 24)
+    cell.filter(d => !roomy(d) && w(d) > 36 && h(d) > 24).append("text").attr("class", "cell-label").attr("x", 8).attr("y", 24)
       .style("fill", d => kind(d)[2]).text(pct);
   }
 
