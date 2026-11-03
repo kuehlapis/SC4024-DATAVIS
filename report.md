@@ -32,15 +32,15 @@ A closing dashboard gives three takeaways. Cross-city findings are worded as pat
 3. **Laws visible as distribution shapes.** New York collapses into a "30-night wall". Histograms shifted so 0 is each city's legal minimum line up exactly at the line (New York 79% at 30–32 nights, almost none just below).
 4. **Listings tracked for 7 years.** Four snapshots linked by listing ID show that only 15% of 2019 listings survive, and 92% of the survivors switched to 30+ nights.
 5. **A counter-intuitive climax.** The law did not bring back ordinary hosts: New York's Gini rose from 0.22 to 0.43.
-6. **Two kinds of evidence, one conclusion.** Listing descriptions agree with the numbers: 30+ night listings say "furnished" (15% vs 3%), short stays say "hotel" (18% vs 3%).
-7. **Honest by design.** The loss is shown more strongly than the survivors, incomplete data is flagged on screen, and every chart names its method beside its title.
+13. **Side effects as data.** We derive a "ghost ratio" (1 − active share) to quantify dead listings; a scatter plot shows a strong correlation between rule strength and this ratio.
+14. **Honest by design.** The loss is shown more strongly than the survivors, incomplete data is flagged on screen, and every chart names its method beside its title.
 
 ## 4. Technical challenges and innovation
-**Visualisations (20 charts, all from the course notes):**
+**Visualisations (14 charts, all from the course notes):**
 - symbol map (Ch 11), bubble scatter (Ch 5-3), hexagon heatmap on a map (Ch 5-3, 11);
 - linked point-distribution map, histogram and line chart (Ch 8.2), 100% stacked bars (Ch 5-2), slope chart (Ch 3), treemap (Ch 12);
-- heatmap (Ch 5-3), small-multiple histograms and parallel coordinates (Ch 10), keyword bars (Ch 15);
-- horizon graph and Nightingale roses (Ch 9), violins (Ch 5-4), dashboard (Ch 14).
+- aligned-at-the-law histograms (Ch 5-4), keyword bars (Ch 15);
+- horizon graph (Ch 9), dashboard (Ch 14).
 
 Two charts go beyond the slides on purpose: Lorenz curves, for concentration, and hexagonal binning, which avoids choropleth area bias.
 

@@ -61,6 +61,21 @@ Each row is a question from the marking criteria (Appendix A). Numbers in bracke
 
 | # | Chart | Question → answer | Course reference |
 |---|---|---|---|
+| 1 | **Proportional circle map** | How big is each city's market? ✅ London 92k, Singapore 3k | Ch 11 symbol map |
+| 2 | **Bubble scatter** | Does the data itself sort cities by their laws? ✅ k-means finds 3 groups | Ch 5-3 bubble plot |
+| 3 | **Lorenz curves** | Did the law bring back ordinary hosts? ✅ No: Gini 0.22 → 0.43 | Distribution, beyond slides |
+| 4 | **Density map** | Where do NYC's Airbnbs cluster? ✅ Manhattan 46%, Brooklyn 34% | Ch 5-3 binning |
+| 5 | **Time-slider dot map** | Did the law change the market? ✅ listings vanish, switch to 30+ nights | Ch 2 spatial/temporal |
+| 6 | **Survival map & bars** | What happened to 2019 listings? ✅ 15% survive; 92% are long-stay | Ch 5-2 stacked bar, Ch 6-1 fade |
+| 7 | **Singapore slope chart** | What did the 3-month rule do? ✅ 3 months + grew 9% → 49% | Ch 3 slope chart |
+| 8 | **Hierarchical treemap** | Who's left? ✅ hotels & serviced apartments | Ch 12 squarified treemap |
+| 9 | **Aligned at the law** | Do hosts comply at exactly the minimum? ✅ yes: spikes at 0 | Ch 5-4 histogram |
+| 10 | **Two vocabularies** | Do listings read like homes or rentals? ✅ "furnished" vs "hotel" | Ch 15 text visualisation |
+| 11 | **Derived scatter** | Do rule strength and ghost ratio correlate? ✅ straight-line pattern | derived feature mapping |
+| 12 | **Dead listings** | Do strict rules leave dead listings? ✅ SG 28% active vs Tokyo 83% | Ch 5-2 stacked bar |
+| 13 | **COVID horizon** | Who did COVID hit hardest? ✅ Amsterdam 1% vs Singapore 26% | Ch 9 horizon graph |
+| 14 | **Dashboard** | What did we learn? | Ch 14 magazine-style dashboard |
+|---|---|---|---|
 | 1 | **Proportional circle map of cities** on an equal-area world map (all 16 visible at once; replaced the spinning globe, which hid half the cities): circle area = number of listings, colour = regulation group (from chart 2's k-means); circles nudged apart where they overlap (Europe) | How big is each city's market, and what rules does it live under? ✅ London 92k and Paris 77k down to Singapore 3k; colours preview the 3 groups | Ch 11 symbol map / Dorling cartogram · Ch 8.1 Tufte (no 3D for values) |
 | 2 | **Bubble scatter with data-found clusters**: licence % vs 30+ nights %, coloured by k-means group | Does the data itself sort cities by their laws? ✅ k-means finds 3 groups: **open** (London, Rio, Cape Town, Mexico City, Bangkok), **minimum-stay** (NYC, Singapore, Hong Kong, Istanbul), **licence** (Amsterdam, Paris, Lisbon, Rome, Sydney, Tokyo, Barcelona). Loose (silhouette 0.32) | Ch 5-3 bubble plot (size by area) · Gestalt proximity |
 | 3 | **Lorenz curves**: NYC, animated across the 4 snapshots | Did the law bring back ordinary hosts? ✅ **No**: Gini 0.22 → 0.43; top 1% of hosts went from 10% → 24% of listings; single-listing hosts 66% → 43% | Distribution, beyond the slides · Kosslyn information changes |
