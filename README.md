@@ -16,9 +16,9 @@ An interactive data story for SC4024 (Group 56). Cities regulate Airbnb with lic
 | **1 · The rules** | World map of 16 cities · k-means clusters | Using listing data alone, k-means sorts the cities into three groups that match their laws: open, minimum-stay and licence |
 | **2 · New York** | Density map · slider with 3 linked views · survival map and curve · Lorenz curves | After Local Law 18, listings requiring 30+ nights went 9% → 81%; only 15% of 2019 listings survive; the market became *more* concentrated (Gini 0.22 → 0.43) |
 | **3 · Singapore** | Slope chart · treemap | The 3-month rule empties the 30–89 night range (6.8% → 0.5%); short stays left are mostly hotels and serviced apartments |
-| **4 · The rulebook** | Heatmap · aligned histograms · parallel coordinates · keyword bars | Each minimum-stay city piles up at exactly its legal minimum; monthly listings read like rentals |
-| **5 · Side effects** | Stacked bars · horizon graph · rose charts · violins | Strict cities keep dead listings; COVID, seasons and ratings by city |
-| **Ending** | Dashboard | Three takeaways with mini charts |
+| **4 · The rulebook** | Aligned histograms · keyword bars | Each minimum-stay city piles up at exactly its legal minimum; monthly listings read like rentals |
+| **5 · Side effects** | 100% stacked ghost bars · derived scatter (rule strength vs ghost ratio) · horizon graph | Strict cities keep dead listings; COVID damage was unequal |
+| **Ending** | Dashboard | Three takeaways with mini charts | |
 
 Techniques: staged animated transitions, histograms that keep a faint outline of the previous snapshot, one slider driving three charts at once, listings tracked by ID across snapshots, Gini/Lorenz curves, a colour-blind-checked palette with dark mode.
 
