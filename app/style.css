@@ -272,6 +272,8 @@ h1 { margin: 0; font: 600 clamp(56px, 7vw, 88px)/0.95 var(--serif); letter-spaci
   .figure { flex: none; }
   .chart, .map-canvas { height: auto; }
   .linked, .cards { grid-template-columns: 1fr; }
+  .linked, .dash { flex: none; }
+  .linked > div, .dash-card, .dash-card > div { min-height: auto; }
   .slider { min-width: 0; flex: 1; }
   .stats { gap: 24px; }
 }
