@@ -7,7 +7,7 @@ const BANDS = [
   { label: "Under a week", from: 1, to: 6 },
   { label: "1–4 weeks", from: 7, to: 29 },
   { label: "1–3 months", from: 30, to: 89 },
-  { label: "3 months +", from: 90, to: 120, legal: true },
+  { label: "3 months+", from: 90, to: 120, legal: true },
 ];
 
 // push labels apart vertically so close values (e.g. 0.5% and 2%) stay readable; returns label y per row

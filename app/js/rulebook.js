@@ -6,6 +6,12 @@ import { svg, GROUPS, groupColour, showTip, hideTip, onEnter } from "./common.js
 // the band each minimum-stay city's law falls in (outlined in the heatmap)
 const LAW_BAND = { "New York": "30", "Singapore": "90–99", "Istanbul": "100–364", "Hong Kong": "28–29", "Barcelona": "31–32" };
 
+// what each law says, in its own unit (the chart uses the first stay length the law allows)
+const LAW_NOTE = {
+  "New York": "law: 30 nights", "Singapore": "law: 3 months (92 nights)", "Istanbul": "law: 100 days",
+  "Hong Kong": "law: 28 days", "Barcelona": "law: over 31 days",
+};
+
 export function heatmap(el, { bands, cities }) {
   const W = 1200, H = 430;
   const s = svg(el, H, W);
@@ -48,7 +54,15 @@ export function heatmap(el, { bands, cities }) {
   });
 }
 
-export function aligned(el, { aligned: rows }) {
+// share of ALL listings whose minimum is below the law: whole bands under it, plus the nights below it inside its band
+const BAND_RANGES = [[1, 1], [2, 6], [7, 27], [28, 29], [30, 30], [31, 32], [33, 89], [90, 99], [100, 364], [365, Infinity]];
+function belowLaw(r, bands) {
+  const sh = new Map(r.offsets.map((k, i) => [k, r.share[i] ?? 0]));
+  return BAND_RANGES.reduce((t, [a, z], i) => t + (z < r.law ? bands[i] : a < r.law && r.law <= z ? d3.range(a, r.law).reduce((u, n) => u + (sh.get(n - r.law) ?? 0), 0) : 0), 0);
+}
+
+export function aligned(el, { aligned: rows, cities = [] }) {
+  const belowAll = Object.fromEntries(rows.map(r => [r.city, belowLaw(r, cities.find(c => c.city === r.city)?.bands ?? [])]));
   const W = 1200, H = 640;
   const s = svg(el, H, W);
   const fullOffsets = rows[0].offsets;
@@ -69,17 +83,30 @@ export function aligned(el, { aligned: rows }) {
   s.append("text").attr("class", "axis-title").attr("x", 610).attr("y", H - 6).attr("text-anchor", "middle").text("Nights from the legal minimum");
   s.append("line").attr("class", "law").attr("x1", zero).attr("x2", zero).attr("y1", 18).attr("y2", H - 50);
   s.append("text").attr("class", "annotation").attr("x", zero).attr("y", 18).attr("text-anchor", "middle").text("Legal minimum");
-  s.append("text").attr("class", "axis-title").attr("x", 990).attr("y", 18).text("At the line (0 to +2)");
+  s.append("text").attr("class", "axis-title").attr("x", 990).attr("y", 18).text("Share of all listings at the line");
 
   const row = s.append("g").selectAll("g").data(rows).join("g").attr("transform", (r, i) => `translate(0,${24 + i * rowH})`);
   row.append("text").attr("class", "label").style("font-weight", 600).attr("x", 30).attr("y", rowH / 2).text(r => r.city);
-  row.append("text").attr("class", "note").attr("x", 30).attr("y", rowH / 2 + 22).text(r => `law: ${r.law} nights`);
-  row.append("text").attr("class", "stat").style("font-size", "30px").attr("x", 990).attr("y", rowH / 2 + 12).text(r => `${Math.round(r.at_law)}%`);
-  const bars = row.selectAll("rect").data(r => r.share.map((v, i) => ({ v, k: offsets[i], city: r.city, law: r.law }))).join("rect")
+  row.append("text").attr("class", "note").attr("x", 30).attr("y", rowH / 2 + 22).text(r => LAW_NOTE[r.city] ?? `law: ${r.law} nights`);
+  row.append("text").attr("class", "stat").style("font-size", "30px").style("fill", "var(--series-2)").attr("x", 990).attr("y", rowH / 2 + 4).text(r => `${Math.round(r.at_law)}%`);
+  const bars = row.selectAll("rect").data(r => r.share.map((v, i) => ({ v, k: offsets[i], city: r.city, law: r.law })).filter(d => d.v != null)).join("rect")
     .attr("x", d => x(d.k)).attr("width", x.bandwidth()).attr("rx", 2).style("fill", d => (d.k >= 0 ? "var(--series-2)" : "var(--series-1)"))
     .on("mousemove", (e, d) => showTip(e, `<b>${d.city}</b>: ${d.law + d.k} nights<br>${d.v}% of listings`))
     .on("mouseleave", hideTip);
 
+  // 100% bar per city. Orange (at the line, 0 to +2) starts at the left so its length compares across cities on one
+  // baseline, and is drawn thicker because the big % above is about it; then blue = shorter stays, grey = longer.
+  const BW = 180, by = rowH / 2 + 16, TH = 16, th = 8;
+  const parts = r => { const b = belowAll[r.city] ?? 0; return [[0, r.at_law, "var(--series-2)", TH], [r.at_law, b, "var(--series-1)", th], [r.at_law + b, Math.max(0, 100 - b - r.at_law), "var(--neutral)", th]]; };
+  row.selectAll("rect.share").data(r => parts(r)).join("rect").attr("class", "share")
+    .attr("x", d => 990 + BW * d[0] / 100).attr("y", d => by + (TH - d[3]) / 2).attr("width", d => BW * d[1] / 100).attr("height", d => d[3]).style("fill", d => d[2]);
+  row.append("text").attr("class", "note").style("font-size", "17px").attr("x", 990).attr("y", by + 38)
+    .call(t => {
+      // each part in its bar colour: blue = shorter stays, grey = longer
+      t.append("tspan").style("fill", "var(--series-1)").style("font-weight", 600).text(r => `${Math.round(belowAll[r.city] ?? 0)}% shorter stays`);
+      t.append("tspan").text(" · ");
+      t.append("tspan").style("fill", "var(--text-muted)").text(r => `${Math.round(Math.max(0, 100 - (belowAll[r.city] ?? 0) - r.at_law))}% longer`);
+    });
   onEnter(el, () => {
     bars.interrupt().attr("y", y(0)).attr("height", 0)
       .transition().delay(d => 200 + Math.abs(d.k) * 30).duration(600).attr("y", d => y(d.v)).attr("height", d => d.v > 0.05 ? Math.max(2.5, y(0) - y(d.v)) : 0);

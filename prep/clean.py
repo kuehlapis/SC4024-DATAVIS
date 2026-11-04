@@ -153,7 +153,15 @@ BANDS = [(1, 1, "1"), (2, 6, "2–6"), (7, 27, "7–27"), (28, 29, "28–29"), (
 # Chart 17: the first stay length each minimum-stay law allows (nights). NYC Local Law 18: 30; Singapore: 3 months;
 # Istanbul (Turkey's 2024 short-term rental law): 100 days; Hong Kong (hotel and guesthouse licensing): 28 days;
 # Barcelona (Catalan tourist-use limit of 31 days): 32. shortcut: from public summaries of each law, check before narrating.
-LAWS = {"new-york-city": 30, "singapore": 90, "istanbul": 100, "hong-kong": 28, "barcelona": 32}
+# Chart 17: the first stay length each minimum-stay law allows (nights), checked Nov 2026:
+# - NYC Local Law 18: stays under 30 nights need registration -> 30.
+# - Singapore (URA): "a minimum stay duration of three consecutive months" -> 92, the shortest stay that covers
+#   three months from any start date (ura.gov.sg/guidelines/property-and-business-owners/property/renting-property/).
+# - Istanbul (Turkey's Law No. 7464, in force 1 Jan 2024): rentals of up to 100 days need a tourism permit -> 100.
+# - Hong Kong (Cap. 349): premises letting rooms "for a period less than 28 consecutive days" need a licence -> 28
+#   (hadla.gov.hk/en/licensing_matters/hotels/overview.php).
+# - Barcelona (Catalan Decree 159/2012): tourist use is a stay "igual o inferior a 31 dies" (31 days or less) -> 32.
+LAWS = {"new-york-city": 30, "singapore": 92, "istanbul": 100, "hong-kong": 28, "barcelona": 32}
 
 
 def kind(property_type: str) -> str:

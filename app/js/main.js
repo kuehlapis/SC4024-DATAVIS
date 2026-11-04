@@ -8,7 +8,6 @@ import { histogram } from "./histogram.js";
 import { bands } from "./bands.js";
 import { treemap } from "./treemap.js";
 import { activity } from "./activity.js";
-import { ghostbar } from "./ghostbar.js";
 import { scatter } from "./scatter.js";
 import { horizon } from "./horizon.js";
 import { seasons } from "./seasons.js";
@@ -72,8 +71,10 @@ const toggleBtn = $("toggle-survival");
 let survivalOn = false;
 toggleBtn?.addEventListener("click", () => {
   survivalOn = !survivalOn;
+  $("c5").classList.toggle("survival", survivalOn);
+  $("s-law").classList.toggle("survival-on", survivalOn);
   if (survivalOn) survivalFade.play();
-  toggleBtn.textContent = survivalOn ? "Show timeline" : "Show survival (85% faded, 15% glow)";
+  toggleBtn.textContent = survivalOn ? "Show timeline" : "Show survival";
 });
 const slider = $("slider");
 d3.select("#slider-labels").selectAll("span").data(snaps).join("span")
@@ -91,6 +92,9 @@ $("play").addEventListener("click", () => {
   clearInterval(playing);
   let i = 0;
   survivalOn = false;
+  $("c5").classList.remove("survival");
+  $("s-law").classList.remove("survival-on");
+  toggleBtn.textContent = "Show survival";
   setSnapshot(i);
   playing = setInterval(() => (++i < snaps.length ? setSnapshot(i) : clearInterval(playing)), 2400);
 });
@@ -114,7 +118,6 @@ const whoLeft = treemap($("c11"), sgTree);
 aligned($("c17"), rules);
 vocab($("c19"), words);
 activity($("c12"), active, cities.cities);
-ghostbar($("c-ghost"), active, cities.cities);
 scatter($("c-scatter"), { cities: cities.cities });
 horizon($("c13"), reviewData);
 dashboard({ rulebook: rules, survival: survivalData, lorenz: lorenzData });
@@ -124,7 +127,6 @@ const pressOther = sel => document.querySelector(`${sel} button[aria-pressed="fa
 const actions = {
   "s-world": () => pressOther("#encode"),
   "s-law": () => $("play").click(),
-  "s-survival-map": () => fade.play(),
   "s-sg": () => pressOther("#sg-toggle"),
   "s-sg-who": () => whoLeft.toggle(),
 };

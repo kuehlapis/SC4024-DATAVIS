@@ -83,11 +83,12 @@
         <input id="slider" type="range" min="0" step="1" value="0" aria-label="Snapshot">
         <div id="slider-labels"></div>
       </div>
-      <button id="toggle-survival" class="secondary">Show survival (85% faded, 15% glow)</button>
+      <button id="toggle-survival" class="secondary">Show survival</button>
       <span id="nyc-count" class="count"></span>
     </div>
     <div id="c5" class="figure"></div>
-    <p class="key reveal"><i class="sw s1"></i>Under 30 nights <i class="sw s2"></i>30+ nights · <i class="sw s2"></i>Still listed in 2026 <i class="sw neutral"></i>Gone</p>
+    <p class="key key-timeline reveal"><i class="sw s1"></i>Under 30 nights <i class="sw s2"></i>30+ nights</p>
+    <p class="key key-survival reveal"><i class="sw s2"></i>Still listed in 2026 <i class="sw neutral"></i>Gone since July 2019</p>
     <p class="caption reveal">Listings vanish and the rest move to 30+ nights: <strong>9% (2019) → 47% (Mar 2023) → 81% (Sept 2026)</strong>. About half had moved before enforcement, Manhattan first.</p>
     <a class="next reveal" href="#s-survival">Only 15% of the 2019 listings survive. How fast did the rest go?</a>
   </section>
@@ -114,13 +115,13 @@
       <button data-i="1" aria-pressed="false">Sept 2026</button>
     </div>
     <div id="c10" class="figure"></div>
-    <p class="key reveal"><i class="sw s1"></i>Under 3 months (banned for homes) <i class="sw s2"></i>3 months + (legal for homes)</p>
-    <p class="caption reveal">Singapore bans home rentals under 3 months. By 2026, <strong>3 months + grew from 9% to 49%</strong> of listings, and the 1–4 week and 1–3 month bands all but emptied. About 80% of the under-a-week listings are hotels, hostels or serviced apartments, which the rule doesn't cover.</p>
+    <p class="key reveal"><i class="sw s1"></i>Under 3 months (banned for homes) <i class="sw s2"></i>3 months+ (legal for homes)</p>
+    <p class="caption reveal">Singapore bans home rentals under 3 months. By 2026, <strong>3 months+ grew from 9% to 49%</strong> of listings, and the 1–4 week and 1–3 month bands all but emptied. About 80% of the under-a-week listings are hotels, hostels or serviced apartments, which the rule doesn't cover.</p>
     <a class="next reveal" href="#s-sg-who">If short stays are banned for homes, who still offers them?</a>
   </section>
 
   <section id="s-sg-who" data-act="3">
-    <header class="reveal"><span class="act">Act 3 · Singapore</span><h2>Who still rents short stays in Singapore? <span class="method">(treemap · drill-down)</span></h2></header>
+    <header class="reveal"><span class="act">Act 3 · Singapore</span><h2>Who still rents short stays in Singapore (2026)? <span class="method">(treemap · drill-down)</span></h2></header>
     <div id="c11" class="figure"></div>
     <p class="key reveal"><i class="sw sq s1"></i>Hotels &amp; hostels <i class="sw sq light"></i>Serviced apartments <i class="sw sq s2"></i>Homes (flat, condo or house)</p>
     <p class="caption reveal">Under-a-week stays are <strong>86% hotels, hostels and serviced apartments</strong>, which are licensed separately; listings of 3 months or more are 82% homes. Click a block to see its property types.</p>
@@ -131,7 +132,7 @@
     <header class="reveal"><span class="act">Act 4 · The rulebook</span><h2>Do hosts stop exactly at the legal line? <span class="method">(histograms · small multiples)</span></h2></header>
     <div id="c17" class="figure"></div>
     <p class="key reveal"><i class="sw sq s1"></i>Below the legal minimum <i class="sw sq s2"></i>At or above it · one shared scale</p>
-    <p class="caption reveal">Shifted so 0 is each city's legal minimum, the spikes line up <strong>right at the line, with almost nothing just below it</strong>. Barcelona's hosts split between 31 and 32 nights.</p>
+    <p class="caption reveal">Shifted so 0 is each city's legal minimum, the spikes line up <strong>right at the line, with almost nothing just below it</strong>. Barcelona's hosts split between 31 and 32 nights. The bars on the right show each city's whole market: <strong>blue = shorter stays</strong>, mostly hotels and licensed flats.</p>
     <a class="next reveal" href="#s-vocab">The rules sort the cities. Back in New York, what do the survivors say about themselves?</a>
   </section>
 
@@ -145,32 +146,30 @@
   <section id="s-ghost" data-act="5">
     <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Do strict rules leave dead listings? <span class="method">(100% stacked bar chart)</span></h2></header>
     <div id="c12" class="figure"></div>
-    <p class="caption reveal">Only <strong>28% of Singapore's listings</strong> had a review in the last year, against 83% in Tokyo. Many listings in strict cities stay online without guests.</p>
+    <p class="caption reveal">Only <strong>28% of Singapore's listings</strong> had a review in the last year, against 83% in Tokyo. Many listings in strict cities stay online without guests. Reviews undercount long stays, so part of this gap is how activity is measured.</p>
     <a class="next reveal" href="#s-ghostmeta">Strict rules already left dead listings. Does the strictness of the rule predict how many?</a>
-  </section>>
+  </section>
 
   <section id="s-ghostmeta" data-act="5">
-    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Side-effect drivers: ghost ratio by city and rule strength <span class="method">(derived scatter · sorted bars)</span></h2></header>
-    <div id="c-ghost" class="figure"></div>
-    <p class="caption reveal">Derived “ghost ratio” (100 − active share) rises with the strictness of a city’s minimum-stay rule; open cities cluster at the bottom-left.</p>
+    <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Do stricter rules leave more dead listings? <span class="method">(bubble scatter)</span></h2></header>
     <div id="c-scatter" class="figure"></div>
-    <p class="caption reveal">Each bubble is a city: farther right = rule is stronger (high min30 share); higher = more dead listings; bigger = larger market; colour = regulation cluster. So strong-rule cities sit top-right.</p>
+    <p class="caption reveal">Each bubble is a city. The more listings need 30+ nights, the more are dead: <strong>the two rise together (r = 0.67)</strong>. Long-stay listings get fewer reviews, so part of this trend is how activity is measured.</p>
     <a class="next reveal" href="#s-covid">Before the laws bit, COVID emptied every market. Who did it hit hardest?</a>
   </section>
   <section id="s-covid" data-act="5">
     <header class="reveal"><span class="act">Act 5 · Side effects</span><h2>Who did COVID hit hardest? <span class="method">(horizon graph)</span></h2></header>
     <div id="c13" class="figure"></div>
-    <p class="key reveal"><i class="sw sq s2"></i>Below the 2019 level <i class="sw sq s1"></i>Above it · darker = further away · right column = lowest month in 2020</p>
-    <p class="caption reveal">Monthly reviews as a share of each city's 2019 average. <strong>Amsterdam and Rome fell to 1%</strong> in 2020; Singapore, Sydney, Tokyo and Hong Kong held up best (18–20%). Reviews only cover listings still online today, so earlier years are undercounted.</p>
+    <p class="key reveal"><i class="sw sq s2"></i>Fewer reviews than 2019 <i class="sw sq s1"></i>More reviews than 2019 <i class="sw ramp ramp-o"></i><i class="sw ramp ramp-b"></i>Darker = further from 2019 <i class="sw sq bar-key"></i>Bar = reviews left in the worst month of 2020</p>
+    <p class="caption reveal">Monthly reviews as a share of each city's 2019 average. Every city lost 80% or more; <strong>Amsterdam and Rome kept just 1%</strong>. Hong Kong and Singapore fell least but stayed down longest, until 2023. Reviews only cover listings still online today, so earlier years are undercounted.</p>
     <a class="next reveal" href="#s-end">So what did we learn?</a>
   </section>
 
   <section id="s-end" data-act="6">
     <header class="reveal"><span class="act">What we learned</span><h2>Three things the data shows <span class="method">(dashboard)</span></h2></header>
     <div class="dash reveal">
-      <div class="dash-card"><span class="big">79%</span><b>Rules leave fingerprints</b><span>of New York listings sit right at the legal minimum (30–32 nights); every minimum-stay city peaks at its line</span><div id="d1"></div></div>
-      <div class="dash-card"><span class="big">15%</span><b>Strict rules shrink markets</b><span>of New York's July 2019 listings are still listed in 2026</span><div id="d2"></div></div>
-      <div class="dash-card"><span class="big">0.22 → 0.43</span><b>Ordinary hosts didn't come back</b><span>New York's Gini: fewer hosts now hold more of the market</span><div id="d3"></div></div>
+      <div class="dash-card"><b>Rules leave fingerprints</b><span class="big">79%</span><span>of New York listings sit right at the legal minimum (30–32 nights). Every minimum-stay city has a spike at its line.</span><div id="d1"></div></div>
+      <div class="dash-card"><b>Most 2019 listings are gone</b><span class="big">15%</span><span>of New York's July 2019 listings are still listed in 2026</span><div id="d2"></div></div>
+      <div class="dash-card"><b>Ordinary hosts didn't come back</b><span class="big">66% → 43%</span><span>of New York listings belong to single-listing hosts (Gini 0.22 → 0.43)</span><div id="d3"></div></div>
     </div>
     <p class="byline reveal">Data: Inside Airbnb (Sept 2026) and archived Inside Airbnb snapshots on Kaggle (NYC 2019, 2023, 2024; Singapore 2019). Built with Python and D3.<br>
       Photos (CC BY-SA 4.0, Wikimedia Commons): Amsterdam canal houses by Basile Morin; Manhattan skyline by Jakub Hałun; Marina Bay by Dietmar Rabich.</p>
