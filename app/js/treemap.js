@@ -8,7 +8,7 @@ const HOTEL = "Hotel, hostel or guesthouse", SERV = "Serviced apartment", HOME =
 const KINDS = new Map([
   [HOTEL, ["Hotels & hostels", "var(--series-1)", "#fff"]],
   [SERV, ["Serviced apartments", "var(--series-4)", "#0b0b0b"]],
-  [HOME, ["Homes", "var(--series-2)", "#fff"]],
+  [HOME, ["Homes", "var(--series-2)", "#0b0b0b"]],
 ]);
 const PANELS = [
   ["Under a week", "Mostly hotels and serviced apartments"],
@@ -42,6 +42,8 @@ function layoutKinds(root, w, h, mode) {
 
 export function treemap(el, data) {
   const s = svg(el, H, W);
+  s.append("defs").append("pattern").attr("id", "homes-hatch").attr("width", 12).attr("height", 12).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)")
+    .append("line").attr("y2", 12).style("stroke", "#fff").style("stroke-opacity", 0.35).style("stroke-width", 3);
   const layer = s.append("g");
   const band = name => data.children.find(c => c.name === name);
   const thin = data.children.find(c => !PANELS.some(([p]) => p === c.name));
@@ -58,6 +60,8 @@ export function treemap(el, data) {
       .on("mouseleave", hideTip);
     const w = d => Math.max(0, d.x1 - d.x0), h = d => Math.max(0, d.y1 - d.y0), roomy = d => w(d) > 90 && h(d) > 62;
     cell.append("rect").attr("rx", 4).attr("width", w).attr("height", h).style("fill", d => kind(d)[1]);
+    // hatch on homes: yellow and orange blocks look alike under deuteranopia (texture as a second cue, Ch 6-3)
+    cell.filter(d => kindOf(d) === HOME).append("rect").attr("rx", 4).attr("width", w).attr("height", h).style("fill", "url(#homes-hatch)").style("pointer-events", "none");
     const pct = d => `${Math.round((d.value / total) * 100)}%`;
     const fit = d => { const max = Math.floor((w(d) - 16) / 10); return label(d).length > max ? label(d).slice(0, max - 1) + "…" : label(d); };
     // name + share where both fit; share alone in smaller blocks

@@ -6,6 +6,9 @@ export const GROUPS = [
   { key: "minimum-stay", label: "Minimum stay", colour: "--series-2" },
   { key: "licence", label: "Licence required", colour: "--series-3" },
 ];
+// redundant encoding (Ch 3, Ch 6-3): each rule group also has its own shape, equal in area to a circle of radius r
+const SHAPES = { open: d3.symbolCircle, "minimum-stay": d3.symbolSquare, licence: d3.symbolTriangle };
+export const groupShape = (key, r) => d3.symbol(SHAPES[key], Math.PI * r * r)();
 export const groupColour = key => `var(${GROUPS.find(g => g.key === key).colour})`;
 
 // canvas can't read var(), so resolve tokens to hex when drawing

@@ -1,6 +1,6 @@
 /* global d3 */
 // Chart 2: bubble scatter; cities move to their scores, then take their k-means colour (staged transition).
-import { svg, axes, GROUPS, groupColour, placeLabels, showTip, hideTip, onEnter, fmtInt } from "./common.js";
+import { svg, axes, GROUPS, groupColour, groupShape, placeLabels, showTip, hideTip, onEnter, fmtInt } from "./common.js";
 
 const H = 430;
 
@@ -32,7 +32,7 @@ export function clusters(el, { cities, silhouette }) {
     .on("mousemove", (e, d) => showTip(e, `<b>${d.city}</b> · ${fmtInt(d.n)} listings<br>Licence shown: ${d.licence}%<br>30+ nights: ${d.min30}%` +
       `<br>From hosts with 10+ listings: ${d.host10}%<br>Reviewed in last year: ${d.active}%<br>Group: ${GROUPS.find(g => g.key === d.group).label}`))
     .on("mouseleave", hideTip);
-  const dot = node.append("circle").attr("class", "bubble").attr("r", d => r(d.n));
+  const dot = node.append("path").attr("class", "bubble").attr("d", d => groupShape(d.group, r(d.n)));
   // Labels with no free spot join the nearest same-group label (e.g. the open-city pile), then all labels are placed
   // once more so the longer merged text is checked for room. A label that still has no spot stays at its own mark.
   const circle = p => ({ x0: p.x - p.r, x1: p.x + p.r, y0: p.y - p.r, y1: p.y + p.r });
@@ -60,12 +60,12 @@ export function clusters(el, { cities, silhouette }) {
   const lg = s.append("g");
   let cx = 0;
   for (const g of GROUPS) {
-    lg.append("circle").attr("cx", cx + 8).attr("cy", -6).attr("r", 8).style("fill", `var(${g.colour})`);
+    lg.append("path").attr("transform", `translate(${cx + 8},-6)`).attr("d", groupShape(g.key, 8)).style("fill", `var(${g.colour})`);
     const text = lg.append("text").attr("x", cx + 24).text(`${g.label} (${cities.filter(c => c.group === g.key).length})`);
     cx += 24 + text.node().getComputedTextLength() + 28;
   }
   lg.attr("transform", `translate(${1150 - cx + 28},24)`);
-  s.append("text").attr("class", "note").attr("x", 1150).attr("y", 50).attr("text-anchor", "end").text("Bubble area = listings · overlaps nudged slightly");
+  s.append("text").attr("class", "note").attr("x", 1150).attr("y", 50).attr("text-anchor", "end").text("Marker area = listings, any shape · overlaps nudged slightly");
 
   onEnter(el, () => {
     // stage 0: unsorted row, all grey

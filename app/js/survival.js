@@ -36,7 +36,7 @@ export function survival(el, data) {
     .on("mouseleave", hideTip);
   // value labels inside segments tall enough to hold them
   const val = g.selectAll(".seg-label").data(d => d.segs.filter(sg => sg.key !== "gone" && y(sg.from) - y(sg.to) > 24).map(sg => ({ ...sg, bar: d })))
-    .join("text").attr("class", "seg-label").attr("text-anchor", "middle").attr("y", sg => (y(sg.from) + y(sg.to)) / 2 + 7).text(sg => `${Math.round(sg.to - sg.from)}%`);
+    .join("text").attr("class", "seg-label").attr("text-anchor", "middle").attr("y", sg => (y(sg.from) + y(sg.to)) / 2 + 7).style("fill", sg => (sg.key === "long" ? "#0b0b0b" : null)).text(sg => `${Math.round(sg.to - sg.from)}%`);
 
   // dashed line joining the tops of the listed parts: the drop is the speed
   const joins = s.append("g").selectAll("path").data(bars.slice(1)).join("path").attr("class", "join")

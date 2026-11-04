@@ -2,7 +2,7 @@
 // Chart 12: do strict rules leave dead listings? 100% stacked bars (Ch 5-2), one per city: reviewed in the last year,
 // dormant (reviews, but none in the last year), never reviewed. An ordered purple ramp, darkest = most alive, lightest = never reviewed, same in both themes
 // (Ch 8.1 rule 5); purple keeps it apart from the blue/orange/green rule-group dots.
-import { svg, GROUPS, groupColour, showTip, hideTip, onEnter } from "./common.js";
+import { svg, GROUPS, groupColour, groupShape, showTip, hideTip, onEnter } from "./common.js";
 
 const SEGS = [
   ["active", "Reviewed in the last year", "var(--live-1)"],
@@ -26,7 +26,7 @@ export function activity(el, rows, cities) {
     .on("mousemove", (e, r) => showTip(e, `<b>${r.city}</b> (${GROUPS.find(g => g.key === group.get(r.city)).label})<br>` +
       SEGS.map(([k, name]) => `${name}: ${r[k]}%`).join("<br>")))
     .on("mouseleave", hideTip);
-  row.append("circle").attr("cx", 20).attr("cy", y.bandwidth() / 2).attr("r", 6).style("fill", r => groupColour(group.get(r.city)));
+  row.append("path").attr("transform", `translate(20,${y.bandwidth() / 2})`).attr("d", r => groupShape(group.get(r.city), 7)).style("fill", r => groupColour(group.get(r.city)));
   row.append("text").attr("class", "label").attr("x", 176).attr("y", y.bandwidth() / 2 + 6).attr("text-anchor", "end").text(r => r.city);
   const seg = row.selectAll("rect").data(r => {
     let at = 0;
@@ -48,9 +48,9 @@ export function activity(el, rows, cities) {
     g.append("rect").attr("y", -14).attr("width", 18).attr("height", 18).attr("rx", 3).style("fill", d => d[2]);
     g.append("text").attr("x", 28).text(d => d[1]);
   });
-  lg.append("text").attr("class", "note").attr("y", 100).text("Dot = the city's rule group (Act 1)");
+  lg.append("text").attr("class", "note").attr("y", 100).text("Marker = the city's rule group (Act 1)");
   lg.selectAll("g.grp").data(GROUPS).join("g").attr("class", "grp").attr("transform", (d, i) => `translate(0,${128 + i * 28})`).call(g => {
-    g.append("circle").attr("cx", 9).attr("cy", -5).attr("r", 6).style("fill", d => `var(${d.colour})`);
+    g.append("path").attr("transform", "translate(9,-5)").attr("d", d => groupShape(d.key, 7)).style("fill", d => `var(${d.colour})`);
     g.append("text").attr("x", 28).text(d => d.label);
   });
 

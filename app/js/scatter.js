@@ -1,66 +1,64 @@
 /* global d3 */
-// Rule strength vs ghost ratio by city; derived from cities.json. Bubble scatter (Ch 5): x = share of listings needing
-// 30+ nights, y = ghost ratio (100 - active share), size = listings, colour = rule group. Light gridlines every 10/20%.
-import { svg, GROUPS, groupColour, showTip, hideTip, placeLabels } from "./common.js";
+// Chart 12: rule strength vs dead listings by city, derived from cities.json. Scatter plot (Ch 5-3): x = share of listings
+// needing 30+ nights, y = ghost ratio (100 - active share), colour + shape = rule group. Markers are one size so position
+// carries the message; listing counts are in the tooltip. Dashed line = least-squares trend.
+import { svg, axes, GROUPS, groupColour, groupShape, placeLabels, showTip, hideTip, onEnter, fmtInt } from "./common.js";
+
+const H = 480, MARK = 8, TEXT = 17;
 
 export function scatter(el, { cities }) {
-  const W = 1200, H = 470;
-  const s = svg(el, H, W);
-  const L = 90, R = 960, T = 20, B = H - 70; // plot area; legend sits to the right of R
-  const x = d3.scaleLinear([0, 90], [L, R]);
-  const y = d3.scaleLinear([0, 80], [B, T]);
-  const size = d3.scaleSqrt([0, d3.max(cities, d => d.n)], [5, 22]);
+  const s = svg(el, H);
+  const x = d3.scaleLinear([-3, 90], [100, 1150]);
+  const y = d3.scaleLinear([0, 80], [H - 80, 56]);
+  const ghost = d => 100 - d.active;
+  axes(s, x, y, {
+    xTicks: 9, yTicks: 4, xFormat: d => `${d}%`,
+    xLabel: "Rule strength: listings needing 30+ nights  →", yLabel: "Dead listings (ghost ratio)  ↑",
+  });
 
-  // gridlines behind everything, then axes with % ticks
-  s.append("g").attr("class", "grid").attr("transform", `translate(${L},0)`)
-    .call(d3.axisLeft(y).tickValues(d3.range(0, 81, 10)).tickSize(L - R).tickFormat(""));
-  s.append("g").attr("class", "grid").attr("transform", `translate(0,${B})`)
-    .call(d3.axisBottom(x).tickValues(d3.range(0, 91, 10)).tickSize(T - B).tickFormat(""));
-  s.append("g").attr("class", "axis").attr("transform", `translate(0,${B})`)
-    .call(d3.axisBottom(x).tickValues(d3.range(0, 91, 10)).tickFormat(d => `${d}%`).tickSizeOuter(0));
-  s.append("g").attr("class", "axis").attr("transform", `translate(${L},0)`)
-    .call(d3.axisLeft(y).tickValues(d3.range(0, 81, 10)).tickFormat(d => `${d}%`).tickSizeOuter(0));
-  s.append("text").attr("class", "axis-title").attr("x", (L + R) / 2).attr("y", H - 12).attr("text-anchor", "middle")
-    .text("Rule strength: % of listings needing 30+ nights →");
-  s.append("text").attr("class", "axis-title").attr("text-anchor", "middle")
-    .attr("transform", `translate(22,${(T + B) / 2}) rotate(-90)`).text("Ghost ratio: % dead listings →");
+  // trend behind the markers, from the data itself
+  const mx = d3.mean(cities, d => d.min30), my = d3.mean(cities, ghost);
+  const slope = d3.sum(cities, d => (d.min30 - mx) * (ghost(d) - my)) / d3.sum(cities, d => (d.min30 - mx) ** 2);
+  const fit = v => my + slope * (v - mx);
+  s.append("line").attr("x1", x(0)).attr("y1", y(fit(0))).attr("x2", x(85)).attr("y2", y(fit(85)))
+    .style("stroke", "var(--text-muted)").style("stroke-width", 1.5).style("stroke-dasharray", "6 5");
+  const r = slope * d3.deviation(cities, d => d.min30) / d3.deviation(cities, ghost);
+  s.append("text").attr("class", "note").attr("x", x(85)).attr("y", y(fit(85)) - 12).attr("text-anchor", "end")
+    .text(`Trend · r = ${r.toFixed(2)}`);
 
-  // collision-avoiding direct labels so viewers never need hover to identify a city
-  const nodes = cities.map(d => ({ d, x: x(d.min30), y: y(100 - (d.active || 0)), r: size(d.n) + 2, text: d.city }));
-  const obstacles = [{ x0: -100, x1: L + 4, y0: 0, y1: H }, { x0: 0, x1: W + 100, y0: B - 2, y1: H + 40 },
-    { x0: R + 10, x1: W + 400, y0: 0, y1: H }, { x0: 0, x1: W, y0: -100, y1: T - 14 }];
-  const placed = placeLabels([...nodes].sort((a, b) => b.d.min30 - a.d.min30), { obstacles, charW: 9.2, h: 18, pad: 4 });
-  s.append("g").selectAll("text").data(placed.filter(p => p.label)).join("text")
-    .attr("class", "note").style("font-size", "17px").attr("text-anchor", p => p.label.anchor)
-    .attr("x", p => p.label.x).attr("y", p => p.label.y).style("fill", p => groupColour(p.d.group)).text(p => p.text);
-  const dot = s.append("g").selectAll("circle").data(cities).join("circle")
-    .attr("cx", d => x(d.min30)).attr("cy", d => y(100 - (d.active || 0)))
-    .attr("r", 0).style("fill", d => groupColour(d.group)).style("opacity", .85)
-    .style("stroke", "var(--surface)").style("stroke-width", 1.5)
-    .on("mousemove", (e, d) => showTip(e,
-      `<b>${d.city}</b> (${GROUPS.find(g => g.key === d.group).label})<br>` +
-      `Needing 30+ nights: ${d.min30}%<br>` +
-      `Ghost ratio (dormant + never reviewed): ${Math.round(100 - d.active)}%<br>` +
-      `Listings: ${d.n.toLocaleString()}`))
+  // labels: right of the marker where possible; the crowded corner has two fixed spots (shortcut: recheck if the data changes)
+  const SPOTS = { Lisbon: [4, 19.8], "Mexico City": [-1.5, 16] };
+  const nodes = cities.map(d => ({ d, x: x(d.min30), y: y(ghost(d)), r: MARK + 2, text: d.city }));
+  const fixed = nodes.filter(n => SPOTS[n.d.city]);
+  fixed.forEach(n => { n.label = { x: x(SPOTS[n.d.city][0]), y: y(SPOTS[n.d.city][1]), anchor: "start" }; });
+  const boxes = fixed.map(n => ({ x0: n.label.x, x1: n.label.x + n.text.length * 9, y0: n.label.y - 15, y1: n.label.y + 4 }));
+  const marks = nodes.map(n => ({ x0: n.x - n.r, x1: n.x + n.r, y0: n.y - n.r, y1: n.y + n.r }));
+  const others = placeLabels(nodes.filter(n => !SPOTS[n.d.city]).sort((a, b) => a.x - b.x),
+    { obstacles: [...boxes, ...marks], charW: 9, h: 17, pad: 3 });
+  const all = [...others, ...fixed];
+  console.assert(all.every(n => n.label), "scatter: a city has no label");
+  s.append("g").selectAll("text").data(all.filter(n => n.label)).join("text").attr("class", "label halo").style("font-size", `${TEXT}px`)
+    .attr("x", n => n.label.x).attr("y", n => n.label.y).attr("text-anchor", n => n.label.anchor).text(n => n.text);
+
+  const at = d => `translate(${x(d.min30)},${y(ghost(d))})`;
+  const dot = s.append("g").selectAll("path").data(cities).join("path").attr("class", "city")
+    .attr("d", d => groupShape(d.group, MARK)).attr("transform", d => `${at(d)} scale(0)`).style("fill", d => groupColour(d.group))
+    .on("mousemove", (e, d) => showTip(e, `<b>${d.city}</b> · ${fmtInt(d.n)} listings<br>${GROUPS.find(g => g.key === d.group).label}<br>` +
+      `Needing 30+ nights: ${d.min30}%<br>Dead (dormant + never reviewed): ${Math.round(ghost(d))}%`))
     .on("mouseleave", hideTip);
 
-  // legend: colour = rule group, size = listings
-  const lg = s.append("g").attr("transform", `translate(${R + 40},${T + 20})`);
-  lg.append("text").attr("class", "legend-title").text("Rule group");
-  lg.selectAll("g").data(GROUPS).join("g").attr("transform", (d, i) => `translate(0,${30 + i * 28})`).call(g => {
-    g.append("circle").attr("cx", 8).attr("cy", -6).attr("r", 7).style("fill", d => `var(${d.colour})`);
-    g.append("text").attr("x", 24).text(d => d.label);
-  });
-  const sz = s.append("g").attr("transform", `translate(${R + 40},${T + 160})`);
-  sz.append("text").attr("class", "legend-title").text("Listings");
-  [10000, 50000, 90000].forEach((n, i) => {
-    sz.append("circle").attr("cx", 22).attr("cy", 40 + i * 50).attr("r", size(n))
-      .style("fill", "none").style("stroke", "var(--text-muted)");
-    sz.append("text").attr("class", "note").attr("x", 56).attr("y", 46 + i * 50).text(`${n / 1000}k`);
-  });
+  // legend: one row above the plot, same as chart 2
+  const lg = s.append("g");
+  let cx = 0;
+  for (const g of GROUPS) {
+    lg.append("path").attr("transform", `translate(${cx + 8},-6)`).attr("d", groupShape(g.key, 8)).style("fill", `var(${g.colour})`);
+    const t = lg.append("text").attr("x", cx + 24).text(g.label);
+    cx += 24 + t.node().getComputedTextLength() + 28;
+  }
+  lg.attr("transform", `translate(${1150 - cx + 28},24)`);
 
-  dot.interrupt().attr("r", 0)
-    .transition().delay((d, i) => 50 + i * 50).duration(700).ease(d3.easeCubicOut)
-    .attr("r", d => size(d.n));
-  return dot;
+  onEnter(el, () => {
+    dot.interrupt().attr("transform", d => `${at(d)} scale(0)`)
+      .transition().delay((d, i) => 100 + i * 40).duration(500).ease(d3.easeCubicOut).attr("transform", d => `${at(d)} scale(1)`);
+  });
 }

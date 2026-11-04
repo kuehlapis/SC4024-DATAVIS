@@ -14,31 +14,27 @@ Cities regulate Airbnb through licences, minimum stays and registration. Our vid
 2. **New York:** before and after its 2023 law.
 3. **Singapore:** its stricter 3-month rule.
 4. **The rulebook:** whether every law leaves the same mark.
-5. **Side effects:** dead listings, COVID, seasons and ratings.
+5. **Side effects:** dead listings and COVID.
 
 A closing dashboard gives three takeaways. Cross-city findings are worded as patterns; only the two before-and-after cities are worded as effects of a law.
 
 ## 2. Dataset
 - **Inside Airbnb** (Sept 2026, CC BY 4.0): listings, review dates and neighbourhood boundaries for 16 cities, about 520k listings.
 - **Archived Inside Airbnb snapshots on Kaggle:** New York (Jul 2019, Mar 2023, Jan 2024) and Singapore (Aug 2019). These let us follow the same listing IDs for 7 years.
-- **Data checks:**
-  - We rejected the popular Kaggle "Airbnb Open Data" set because its fee column is exactly 20% of price on every row, which suggests synthetic data.
-  - The Jan 2024 NYC file is incomplete (it has fewer 2019 survivors than 2026), so it is flagged and left out of the survival analysis.
-  - Reviews only exist for listings still online, so they undercount earlier years.
+- **Data limit:** reviews only exist for listings still online, so they undercount earlier years.
 
 ## 3. Novelty
 1. **Regulation as the lens.** Cities are compared by how their laws shape the market, not the usual "price by neighbourhood".
 2. **The data finds the law types.** K-means, never told about any law, groups the 16 cities into the three types the laws predict (silhouette 0.32, stated as loose).
-3. **Laws visible as distribution shapes.** New York collapses into a "30-night wall". Histograms shifted so 0 is each city's legal minimum line up exactly at the line (New York 79% at 30–32 nights, almost none just below).
-4. **Listings tracked for 7 years.** Four snapshots linked by listing ID show that only 15% of 2019 listings survive, and 92% of the survivors switched to 30+ nights.
-5. **A counter-intuitive climax.** The law did not bring back ordinary hosts: New York's Gini rose from 0.22 to 0.43.
-13. **Side effects as data.** We derive a "ghost ratio" (1 − active share) to quantify dead listings; a scatter plot shows a strong correlation between rule strength and this ratio.
-14. **Honest by design.** The loss is shown more strongly than the survivors, incomplete data is flagged on screen, and every chart names its method beside its title.
+3. **Laws visible as distribution shapes.** Histograms shifted so 0 is each city's legal minimum line up exactly at the line (New York 79% at 30–32 nights, almost none just below).
+4. **Listings tracked for 7 years.** Snapshots linked by listing ID show that only 15% of 2019 listings survive, and 92% of the survivors switched to 30+ nights.
+5. **A counter-intuitive climax.** The law did not bring back ordinary hosts: single-listing hosts fell from 66% to 43% of New York's listings, and the Gini rose from 0.22 to 0.43.
+6. **Side effects as data.** We derive a "ghost ratio" (100 − active share) and plot it against rule strength with a trend line (r = 0.67; a pattern, with each city counted equally).
 
 ## 4. Technical challenges and innovation
 **Visualisations (14 charts, all from the course notes):**
-- symbol map (Ch 11), bubble scatter (Ch 5-3), hexagon heatmap on a map (Ch 5-3, 11);
-- linked point-distribution map, histogram and line chart (Ch 8.2), 100% stacked bars (Ch 5-2), slope chart (Ch 3), treemap (Ch 12);
+- symbol map (Ch 11), bubble scatter and scatter plot with trend line (Ch 5-3), hexagon heatmap on a map (Ch 5-3, 11);
+- slider-driven point map with a survival view (Ch 11), 100% stacked bars (Ch 5-2), slope chart (Ch 3), treemap (Ch 12);
 - aligned-at-the-law histograms (Ch 5-4), keyword bars (Ch 15);
 - horizon graph (Ch 9), dashboard (Ch 14).
 
@@ -46,19 +42,19 @@ Two charts go beyond the slides on purpose: Lorenz curves, for concentration, an
 
 **Techniques:**
 - staged animated transitions (Heer & Robertson);
-- a "ghost" outline of the previous snapshot, so viewers compare rather than remember;
-- one slider driving three linked views;
-- brushing on parallel coordinates and drill-down in the treemap;
+- a slider through the snapshots, with a toggle to a survival view;
+- drill-down in the treemap;
 - tooltips everywhere.
+- visual encoding: position and length for numbers (most accurate), hue for categories, area for market size, a lightness ramp for ordered activity levels, and dashed lines for the trend and incomplete data (Ch 3, 6-3).
 
-Together these cover Yi et al.'s interaction types, sequenced as overview, then zoom, then details on demand (Shneiderman).
+These follow Yi et al.'s interaction types, sequenced as overview, then zoom, then details on demand (Shneiderman).
 
 **Challenges:**
 - **Stitching snapshots over time** and checking each file for completeness, which is how the Jan 2024 gap was found.
 - **Drawing 49k points per snapshot** on a canvas and crossfading between snapshots.
 - **Overlapping European cities,** pushed apart with leader lines back to their true positions.
 - **720p legibility:** every chart is shaped to fill its screen at 1280×720, and all text was checked so that none is clipped.
-- **Colour:** one colour-blind-checked palette in light and dark mode, where blue and orange always mean the same thing.
+- **Colour:** rule groups use colour plus shape and treemap homes add a hatch (redundant encoding, Ch 3, Ch 6-3), checked by colour-blind simulation; blue and orange keep one meaning.
 
 **Tools:**
 - Python with pandas and scikit-learn, for cleaning, k-means, Gini, record linkage and text analysis;
@@ -67,13 +63,13 @@ Together these cover Yi et al.'s interaction types, sequenced as overview, then 
 - [screen recorder and video editor].
 
 ## 5. Contributions
-- **Ong Yao Sheng:** data pipeline and analysis; charts 1–10 and the story app; narration of the title and charts 1–10.
-- **Shania Ooi:** *[charts 11–20, narration of charts 11–20, video editing; edit to reflect what each member actually did]*
+- **Ong Yao Sheng:** data pipeline and analysis; charts 1–7 and the story app; narration of the title and charts 1–7; report writing.
+- **Shania Ooi:** *[charts 8–14, narration of charts 8–14, video editing; edit to reflect what each member actually did]*
 
 ## 6. References
 1. Inside Airbnb, *Get the Data*, Sept 2026, insideairbnb.com/get-the-data (CC BY 4.0).
 2. Kaggle snapshots: dgomonov/new-york-city-airbnb-open-data; godofoutcasts/new-york-city-airbnb-2023-public-data; vrindakallu/new-york-dataset; jojoker/singapore-airbnb.
-3. NYC Local Law 18 of 2022; Singapore URA minimum rental period for private homes.
+3. NYC Local Law 18 of 2022; Singapore URA minimum rental period for private homes; Turkey Law No. 7464; Hong Kong Cap. 349; Catalan Decree 159/2012.
 4. Goh W.B. and Wang Y., *SC4024 course notes*, Ch 2–15, NTU; S.M. Kosslyn, *Graph Design for the Eye and Mind*, 2006.
 5. E. Tufte, *The Visual Display of Quantitative Information*, 1983.
 6. J. Heer and G. Robertson, "Animated Transitions in Statistical Data Graphics", *IEEE TVCG*, 2007.

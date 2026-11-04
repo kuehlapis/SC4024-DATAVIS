@@ -17,7 +17,7 @@ We use Inside Airbnb data for sixteen cities on five continents. Circle size is 
 
 ### Chart 2 · Clusters (0:40–1:05)
 
-*On screen:* let the dots move, then colour.
+*On screen:* let the markers move, then colour.
 We gave k-means only listing data: how many need 30 nights, show a licence, belong to big hosts, or are active. Nothing about the laws. It still found three groups that match the rules. The fit is loose, a silhouette of 0.32, but the rules leave a fingerprint. One snapshot can't show cause, though. For that we need a city before and after a law: New York.
 
 ### Chart 3 · New York density (1:05–1:20)
@@ -62,7 +62,7 @@ Ghosts. A listing counts as active if it had a review last year. Only 28% of Sin
 
 ### Chart 12 · Rule strength vs dead listings (4:40–5:00)
 
-Does strictness predict ghosts? Each bubble is a city. Further right, more listings need 30 nights; higher, more are dead. The two rise together, a correlation of 0.67. A pattern, not proof. Before the laws bit, COVID emptied every market. Who did it hit hardest?
+Does strictness predict ghosts? Each marker is a city. Further right, more listings need 30 nights; higher, more are dead. The dashed trend rises, a correlation of 0.67, with every city counted equally. A pattern, not proof. Before the laws bit, COVID emptied every market. Who did it hit hardest?
 
 ### Chart 13 · COVID (5:00–5:25)
 
